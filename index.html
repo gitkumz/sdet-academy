@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDET Academy | Interview Preparation</title>
+<style>
+:root{--navy:#10234f;--blue:#2459d3;--cyan:#24b8d8;--ink:#17233d;--muted:#65728a;--bg:#f4f7fc;--line:#e1e8f3;--white:#fff;--green:#13865b;--shadow:0 10px 28px #19376512}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:#101f45;color:#eaf0ff;padding:24px 16px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:11px;align-items:center;padding:0 10px 25px;font-weight:800;font-size:19px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#25b9dc,#315be0);display:grid;place-items:center;color:white;font-weight:900}.brand small{display:block;color:#9eb1da;font-size:10px;letter-spacing:1.3px;font-weight:700}.navlabel{color:#8ea1ca;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:15px 12px 7px}.nav button{width:100%;border:0;background:transparent;color:#cbd6ef;text-align:left;padding:11px 12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#243967;color:#fff}.nav .ico{width:20px;text-align:center}.sidebottom{margin-top:auto;background:#1a2d59;padding:14px;border-radius:14px;color:#cbd6ef;font-size:12px}.sidebottom strong{display:block;color:#fff;font-size:13px;margin-bottom:4px}
+.main{margin-left:258px;padding:26px 34px 60px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.crumb{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:12px}.pill{background:#e9f5ff;color:#1761a8;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;background:#dce7ff;color:#234db1;display:grid;place-items:center;font-weight:800}
+.hero{background:linear-gradient(115deg,#10234f 0%,#173b82 65%,#126b9d 100%);color:white;border-radius:22px;padding:30px 32px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"</>";position:absolute;right:6%;top:0;font-size:140px;font-weight:900;color:#ffffff0c;letter-spacing:-12px}.eyebrow{color:#77d9f1;font-size:11px;font-weight:800;letter-spacing:1.7px}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.12;margin:9px 0}.hero p{color:#d5e4ff;max-width:660px;margin:0}.herofoot{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px;color:#e5efff;font-size:12px}.herofoot span{display:flex;gap:7px;align-items:center}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:20px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}.linkbtn{border:0;background:transparent;color:var(--blue);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.stat,.card,.module,.lesson,.question{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px}.statlabel{font-size:12px;color:var(--muted)}.statvalue{font-size:26px;font-weight:800;margin:3px 0}.statnote{font-size:11px;color:#7b879b}
+.progress{height:7px;background:#e9eef7;border-radius:20px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#2459d3,#24b8d8);border-radius:20px;width:0}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module{padding:18px;transition:.18s}.module:hover{transform:translateY(-2px);border-color:#a9c1f2}.modtop{display:flex;justify-content:space-between;align-items:center}.modicon{width:42px;height:42px;border-radius:12px;background:#edf3ff;display:grid;place-items:center;font-size:21px}.tag{font-size:10px;color:#315fc5;background:#eef3ff;border-radius:20px;padding:5px 8px;font-weight:800}.module h3{margin:12px 0 4px;font-size:16px}.module p{margin:0;color:var(--muted);font-size:12px;min-height:38px}.modbottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:11px}.openbtn{border:0;border-radius:8px;background:#edf3ff;color:#2459d3;padding:7px 10px;font-weight:700;font-size:11px}
+.two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.card{padding:19px}.card h3{margin:0 0 12px;font-size:16px}.continue{display:flex;gap:14px;align-items:center}.continue .modicon{width:50px;height:50px;flex-shrink:0}.continue p{margin:3px 0;color:var(--muted);font-size:12px}.continue button{margin-left:auto;white-space:nowrap}
+.page{display:none}.page.active{display:block}.lesson-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}.toc{align-self:start;position:sticky;top:20px;padding:14px}.toc button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px;color:#5e6d85;font-size:12px}.toc button:hover,.toc button.active{background:#edf3ff;color:#2459d3;font-weight:700}.lesson{padding:26px}.lesson h1{font-size:29px;margin:0 0 8px}.lesson h2{font-size:19px;margin:26px 0 9px}.lesson h3{font-size:15px}.muted{color:var(--muted)}.callout{background:#eff7ff;border-left:4px solid #2a74d8;padding:13px 15px;border-radius:9px;margin:14px 0}.success{background:#eefaf4;border-left-color:#169765}.warn{background:#fff8e9;border-left-color:#e5a328}pre{background:#101a31;color:#e7efff;padding:17px;border-radius:12px;overflow:auto;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace}.flow{display:flex;flex-direction:column;align-items:center;gap:5px;margin:18px 0}.flow span{padding:9px 16px;border:1px solid #b9cafa;background:#f0f5ff;border-radius:10px;font-weight:700;color:#204aa6;width:min(100%,420px);text-align:center}.flow b{color:#7d91b3}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 9px;vertical-align:top}th{background:#f3f6fc;color:#43516a}.quizopt{display:block;width:100%;text-align:left;padding:11px 13px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:white}.quizopt:hover{border-color:#6b91e7;background:#f7f9ff}.quizopt.selected{border-color:#2459d3;background:#eef3ff}.feedback{padding:12px;border-radius:10px;margin-top:12px;font-size:13px}.primary{border:0;background:#2459d3;color:white;padding:10px 15px;border-radius:9px;font-weight:700}.secondary{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:9px;color:#40506b;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.search{border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:min(300px,100%);outline:none}.question{padding:16px;margin:12px 0}.question h3{margin:0 0 6px}.question p{margin:0;color:var(--muted);font-size:12px}.footer{text-align:center;color:#8793a8;font-size:11px;margin-top:35px}
+select.search{background:#fff;color:var(--ink)}textarea{font:inherit}.dailyrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.dailyrow input{margin-top:5px;accent-color:#2459d3}.dailyrow small{display:block;color:var(--muted);margin-top:2px}.mockanswer{background:#f4f7fc;border-radius:10px;padding:14px;margin:12px 0}.ratingrow{display:flex;gap:8px;flex-wrap:wrap}.ratingrow button{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 12px}.ratingrow button:hover{border-color:#2459d3;color:#2459d3}
+@media(max-width:1050px){.modules{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.main{padding:22px;margin-left:230px}.sidebar{width:230px}}
+@media(max-width:760px){.sidebar{position:static;width:auto;height:auto;padding:12px}.brand{padding:0 7px 10px}.nav{display:flex;overflow:auto;gap:5px}.navlabel,.sidebottom{display:none}.nav button{white-space:nowrap;width:auto;padding:8px 10px}.main{margin:0;padding:16px}.topbar{margin-bottom:15px}.hero{padding:23px}.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:1fr}.two,.lesson-layout{grid-template-columns:1fr}.toc{position:static;display:flex;overflow:auto;gap:4px}.toc button{white-space:nowrap;width:auto}.lesson{padding:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">S</div><div>SDET ACADEMY<small>INTERVIEW PREPARATION</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+  <button data-page="learn"><span class="ico">▤</span> Learning paths</button>
+  <button data-page="practice"><span class="ico">⌘</span> Coding practice</button>
+  <button data-page="amazon"><span class="ico">🛒</span> Amazon project</button>
+  <button data-page="interview"><span class="ico">☷</span> Interview Q&A</button>
+  <button data-page="quiz"><span class="ico">✳</span> Mock tests</button>
+  <button data-page="daily"><span class="ico">📅</span> Daily plan</button>
+  <button data-page="playground"><span class="ico">⌨️</span> Code workspace</button>
+  <button data-page="mock"><span class="ico">🎤</span> Mock interview</button>
+  <button data-page="progress"><span class="ico">▥</span> My progress</button>
+ </nav>
+ <div class="navlabel">YOUR GOAL</div>
+ <div class="sidebottom"><strong>Senior SDET / Automation Engineer</strong>Build strong concepts. Practise real scenarios. Explain with confidence.</div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb">Workspace / <b id="crumb">Dashboard</b></div><div class="topright"><span class="pill">Personal learning portal</span><div class="avatar">S</div></div></div>
+
+ <section class="page active" id="dashboard">
+  <div class="hero"><div class="eyebrow">YOUR PRACTICAL SDET LEARNING SPACE</div><h1>Learn it. Build it. <span style="color:#54d2ed">Explain it.</span></h1><p>A structured path from Java fundamentals to production-style automation frameworks, with interview questions, hands-on exercises and mock tests.</p><div class="herofoot"><span>✦ Concept-first lessons</span><span>⌘ Practical code</span><span>✓ Interview practice</span></div></div>
+  <div class="stats">
+   <div class="stat"><div class="statlabel">Learning modules</div><div class="statvalue">6</div><div class="statnote">Core SDET skill areas</div></div>
+   <div class="stat"><div class="statlabel">Topics completed</div><div class="statvalue" id="doneCount">0</div><div class="statnote">Your completed lessons</div></div>
+   <div class="stat"><div class="statlabel">Practice questions</div><div class="statvalue">30+</div><div class="statnote">Quiz and interview prompts</div></div>
+   <div class="stat"><div class="statlabel">Overall progress</div><div class="statvalue" id="percent">0%</div><div class="progress"><i id="overallBar"></i></div></div>
+  </div>
+  <div class="sectionhead"><div><h2>Continue learning</h2><p>Start with your current focus: TestNG after Selenium.</p></div><button class="linkbtn" onclick="showPage('learn')">View all paths →</button></div>
+  <div class="card"><div class="continue"><div class="modicon">🧪</div><div><b>TestNG · Topic 1: Lifecycle & Annotations</b><p>Execution order, setup and teardown, annotation examples and interview checks.</p></div><button class="primary" onclick="openLesson('testng')">Continue lesson</button></div></div>
+  <div class="sectionhead"><div><h2>Your learning paths</h2><p>Follow the sequence and mark each topic when you are confident.</p></div></div>
+  <div class="modules" id="dashModules"></div>
+ </section>
+
+ <section class="page" id="learn">
+  <div class="sectionhead"><div><h2>Learning paths</h2><p>Choose a skill area to open its lessons.</p></div><input class="search" id="moduleSearch" placeholder="Search learning paths..." oninput="renderModules()"></div>
+  <div class="modules" id="allModules"></div>
+ </section>
+
+ <section class="page" id="lessonPage">
+  <div class="lesson-layout"><div class="card toc"><b style="font-size:13px;padding:8px">IN THIS LESSON</b><div id="tocLinks"></div></div><article class="lesson" id="lessonContent"></article></div>
+ </section>
+
+ <section class="page" id="practice">
+  <div class="sectionhead"><div><h2>Coding practice</h2><p>Work through common Java and automation exercises. Try before opening the hint.</p></div></div>
+  <div id="codingList"></div>
+ </section>
+
+
+ <section class="page" id="amazon">
+  <div class="hero"><div class="eyebrow">END-TO-END AUTOMATION PROJECT</div><h1>Amazon E-commerce Automation</h1><p>Build a portfolio-ready Java + Selenium + TestNG project covering search, product details, cart validation, reusable framework design and test reporting.</p><div class="herofoot"><span>☕ Java</span><span>🌐 Selenium</span><span>🧪 TestNG</span><span>📊 Reports</span></div></div>
+  <div class="sectionhead"><div><h2>Project overview</h2><p>Model a realistic shopping journey with maintainable automation code.</p></div><span class="pill">Portfolio project</span></div>
+  <div class="stats">
+   <div class="stat"><div class="statlabel">Project modules</div><div class="statvalue">6</div><div class="statnote">From framework setup to reports</div></div>
+   <div class="stat"><div class="statlabel">Suggested scenarios</div><div class="statvalue">15+</div><div class="statnote">Functional and negative coverage</div></div>
+   <div class="stat"><div class="statlabel">Core stack</div><div class="statvalue">5</div><div class="statnote">Java, Selenium, TestNG, Maven, Git</div></div>
+   <div class="stat"><div class="statlabel">Deliverable</div><div class="statvalue">1</div><div class="statnote">Git-ready automation framework</div></div>
+  </div>
+  <div class="callout warn"><b>Responsible test execution:</b> Use an approved test environment or a demo e-commerce application for repeatable runs. If practising on the public Amazon website, keep tests manual/low-volume and respect its terms and access controls. Do not attempt to bypass CAPTCHA, OTP, bot checks, rate limits or sign-in protections. Keep credentials and personal data out of source control.</div>
+  <div class="sectionhead"><div><h2>Project modules</h2><p>Complete these modules in sequence.</p></div></div>
+  <div class="modules">
+   <div class="module"><div class="modtop"><div class="modicon">⚙️</div><span class="tag">MODULE 01</span></div><h3>Framework setup</h3><p>Create Maven project, dependencies, configuration reader, WebDriver factory and base test.</p><div class="modbottom"><span>Java · Maven</span><button class="openbtn" onclick="document.getElementById('amazonSetup').scrollIntoView({behavior:'smooth'})">Explore ↓</button></div></div>
+   <div class="module"><div class="modtop"><div class="modicon">🔎</div><span class="tag">MODULE 02</span></div><h3>Search products</h3><p>Search for a product, validate result headings and collect visible product titles.</p><div class="modbottom"><span>Locators · Lists</span><button class="openbtn" onclick="document.getElementById('amazonScenarios').scrollIntoView({behavior:'smooth'})">Explore ↓</button></div></div>
+   <div class="module"><div class="modtop"><div class="modicon">📦</div><span class="tag">MODULE 03</span></div><h3>Product details</h3><p>Open a product and validate title, displayed price, availability and product information.</p><div class="modbottom"><span>Page objects</span><button class="openbtn" onclick="document.getElementById('amazonScenarios').scrollIntoView({behavior:'smooth'})">Explore ↓</button></div></div>
+   <div class="module"><div class="modtop"><div class="modicon">🛒</div><span class="tag">MODULE 04</span></div><h3>Cart workflow</h3><p>In an approved test environment, add an item and verify cart contents and quantity.</p><div class="modbottom"><span>Workflow · Assertions</span><button class="openbtn" onclick="document.getElementById('amazonScenarios').scrollIntoView({behavior:'smooth'})">Explore ↓</button></div></div>
+   <div class="module"><div class="modtop"><div class="modicon">🧪</div><span class="tag">MODULE 05</span></div><h3>TestNG execution</h3><p>Use groups, DataProvider, listeners, retry rules and controlled parallel execution.</p><div class="modbottom"><span>TestNG · XML</span><button class="openbtn" onclick="document.getElementById('amazonTestng').scrollIntoView({behavior:'smooth'})">Explore ↓</button></div></div>
+   <div class="module"><div class="modtop"><div class="modicon">📊</div><span class="tag">MODULE 06</span></div><h3>Evidence & reporting</h3><p>Capture failure screenshots, generate execution reports and publish project documentation.</p><div class="modbottom"><span>Listeners · Reports</span><button class="openbtn" onclick="document.getElementById('amazonDeliverables').scrollIntoView({behavior:'smooth'})">Explore ↓</button></div></div>
+  </div>
+  <article class="lesson" style="margin-top:18px">
+   <h2 id="amazonSetup">1. Suggested project structure</h2>
+   <pre>amazon-automation/
+├── pom.xml
+├── src/test/java/
+│   ├── base/
+│   │   └── BaseTest.java
+│   ├── driver/
+│   │   └── DriverFactory.java
+│   ├── pages/
+│   │   ├── HomePage.java
+│   │   ├── SearchResultsPage.java
+│   │   ├── ProductPage.java
+│   │   └── CartPage.java
+│   ├── tests/
+│   │   ├── ProductSearchTest.java
+│   │   ├── ProductDetailsTest.java
+│   │   └── CartTest.java
+│   ├── listeners/
+│   │   └── TestListener.java
+│   └── utils/
+│       ├── ConfigReader.java
+│       └── ScreenshotUtil.java
+└── src/test/resources/
+    ├── config.properties
+    └── testng.xml</pre>
+   <h2>2. Example: search and collect product titles</h2>
+   <p>Use this as a learning example on a permitted page or test environment. Prefer stable, agreed selectors; public retail page markup can change.</p>
+   <pre>List&lt;WebElement&gt; productCards = driver.findElements(
+    By.cssSelector("[data-component-type=\'s-search-result\']"));
+
+List&lt;String&gt; productTitles = new ArrayList&lt;&gt;();
+
+for (WebElement card : productCards) {
+    List&lt;WebElement&gt; titleElements =
+        card.findElements(By.cssSelector("h2"));
+
+    if (!titleElements.isEmpty()) {
+        String title = titleElements.get(0).getText().trim();
+        if (!title.isEmpty()) {
+            productTitles.add(title);
+        }
+    }
+}
+
+System.out.println("Products found: " + productTitles.size());
+productTitles.forEach(System.out::println);</pre>
+   <div class="callout"><b>Interview explanation:</b> I locate each product card first, then search for its title relative to that card. This prevents a global XPath from repeatedly matching elements outside the current product card.</div>
+   <h2 id="amazonScenarios">3. Suggested test scenarios</h2>
+   <div class="tablewrap"><table><tr><th>#</th><th>Scenario</th><th>Expected validation</th></tr>
+    <tr><td>01</td><td>Open home page</td><td>Page loads and expected page identity is visible.</td></tr>
+    <tr><td>02</td><td>Search with a valid keyword</td><td>Relevant results are displayed.</td></tr>
+    <tr><td>03</td><td>Search with no matching keyword</td><td>Empty/no-results state is handled.</td></tr>
+    <tr><td>04</td><td>Read product titles</td><td>Visible titles are collected without empty values.</td></tr>
+    <tr><td>05</td><td>Read displayed prices</td><td>Price text is parsed carefully; missing prices are handled.</td></tr>
+    <tr><td>06</td><td>Open a product details page</td><td>Product title and details are consistent with selection.</td></tr>
+    <tr><td>07</td><td>Validate availability</td><td>Availability state is read when shown.</td></tr>
+    <tr><td>08</td><td>Cart add flow (test environment)</td><td>Selected item appears in cart.</td></tr>
+    <tr><td>09</td><td>Cart quantity validation (test environment)</td><td>Displayed quantity matches the requested quantity.</td></tr>
+    <tr><td>10</td><td>Remove item (test environment)</td><td>Cart reflects item removal.</td></tr>
+    <tr><td>11</td><td>Run tests by TestNG group</td><td>Only selected group executes.</td></tr>
+    <tr><td>12</td><td>Failure screenshot</td><td>Evidence is captured for a failed test.</td></tr>
+    <tr><td>13</td><td>Data-driven search checks</td><td>Each supplied search term is validated.</td></tr>
+    <tr><td>14</td><td>Run suite from XML</td><td>Configured classes and groups execute.</td></tr>
+    <tr><td>15</td><td>Generate execution report</td><td>Pass, fail and skip results are visible.</td></tr>
+   </table></div>
+   <h2 id="amazonTestng">4. TestNG example: data-driven search test</h2>
+   <pre>@DataProvider(name = "searchTerms")
+public Object[][] searchTerms() {
+    return new Object[][] {
+        {"laptop"},
+        {"wireless mouse"},
+        {"keyboard"}
+    };
+}
+
+@Test(dataProvider = "searchTerms", groups = {"smoke", "search"})
+public void verifySearchResults(String term) {
+    homePage.searchFor(term);
+    Assert.assertTrue(
+        searchResultsPage.hasResultsOrNoResultsMessage(),
+        "Search response should be displayed for: " + term
+    );
+}</pre>
+   <h2>5. Interview discussion points</h2>
+   <ol><li>Why use Page Object Model instead of writing locators in test classes?</li><li>Why use <code>card.findElements()</code> instead of a global locator inside a loop?</li><li>How do you handle dynamic elements and stale element references?</li><li>How do you capture screenshots only when a test fails?</li><li>How would you avoid sharing WebDriver across parallel tests?</li><li>How do you handle a CAPTCHA or OTP checkpoint responsibly? Explain that these controls are not bypassed; use an approved test environment or manual test step.</li></ol>
+   <h2 id="amazonDeliverables">6. Portfolio deliverables</h2>
+   <ul><li>Git repository with readable README and setup instructions.</li><li>Page Object Model framework with reusable utilities.</li><li>TestNG XML suite, groups and DataProvider examples.</li><li>Sample execution report and failure evidence from a test environment.</li><li>Test scenario sheet with expected and actual results.</li><li>Short architecture explanation suitable for an interview.</li></ul>
+   <div class="callout success"><b>Definition of done:</b> A reviewer can clone the repository, configure the approved test URL, run the Maven/TestNG suite, and understand the report without needing your local machine.</div>
+   <div class="actions"><button class="primary" onclick="markDone('amazon','Amazon project overview')">✓ Mark project overview completed</button><button class="secondary" onclick="showPage('interview')">Practise interview Q&A →</button></div>
+  </article>
+ </section>
+
+ <section class="page" id="interview">
+  <div class="sectionhead"><div><h2>Interview Q&A</h2><p>Concise answers you can expand with a practical example during interviews.</p></div><input class="search" id="qaSearch" placeholder="Search questions..." oninput="renderQA()"></div>
+  <div id="qaList"></div>
+ </section>
+
+ <section class="page" id="quiz">
+  <div class="sectionhead"><div><h2>TestNG knowledge check</h2><p>Choose one answer for each question. Submit to see your score and explanations.</p></div><span class="pill">5 questions</span></div>
+  <div class="card" id="quizArea"></div>
+ </section>
+
+
+ <section class="page" id="daily">
+  <div class="sectionhead"><div><h2>Daily SDET study plan</h2><p>A practical 90-minute routine. Tick tasks as you complete them; progress is saved in this browser.</p></div><span class="pill">90 minutes</span></div>
+  <div class="card">
+   <div class="callout"><b>Suggested routine:</b> Learn one concept, write or review code, then explain it aloud as if answering an interviewer.</div>
+   <div id="dailyTasks"></div>
+   <div class="progress"><i id="dailyBar"></i></div>
+   <p class="muted" id="dailySummary">0 of 5 tasks completed</p>
+   <div class="actions"><button class="secondary" onclick="resetDaily()">Reset today's checklist</button></div>
+  </div>
+  <div class="sectionhead"><div><h2>Suggested weekly rotation</h2><p>Follow the order below and repeat the cycle with harder exercises.</p></div></div>
+  <div class="card tablewrap"><table><thead><tr><th>Day</th><th>Focus</th><th>Output</th></tr></thead><tbody>
+   <tr><td>Monday</td><td>Java OOP and Strings</td><td>Explain concepts + solve 2 programs</td></tr>
+   <tr><td>Tuesday</td><td>Collections and Exceptions</td><td>Write collection-based programs</td></tr>
+   <tr><td>Wednesday</td><td>Selenium locators and waits</td><td>Automate a small search flow</td></tr>
+   <tr><td>Thursday</td><td>TestNG and framework design</td><td>Build setup, teardown and DataProvider</td></tr>
+   <tr><td>Friday</td><td>API and SQL</td><td>Practise request checks and joins</td></tr>
+   <tr><td>Saturday</td><td>Project and Git</td><td>Improve one framework feature</td></tr>
+   <tr><td>Sunday</td><td>Mock interview and revision</td><td>Review weak topics and retry questions</td></tr>
+  </tbody></table></div>
+ </section>
+
+ <section class="page" id="playground">
+  <div class="sectionhead"><div><h2>Java code workspace</h2><p>Draft, edit and copy Java solutions. This page is a practice editor; it does not compile or execute Java in the browser.</p></div><span class="pill">Practice mode</span></div>
+  <div class="two">
+   <div class="card">
+    <label for="codeTask"><b>Choose a practice problem</b></label>
+    <select id="codeTask" class="search" style="display:block;width:100%;margin:8px 0 14px" onchange="loadCodeTask()">
+     <option value="reverse">Reverse a String</option><option value="duplicates">Find duplicate numbers</option><option value="frequency">Character frequency</option><option value="palindrome">Palindrome check</option><option value="max">Find maximum number</option>
+    </select>
+    <div id="codePrompt" class="callout">Write a Java program to reverse a string without using a built-in reverse method.</div>
+    <label for="codeEditor"><b>Your Java code</b></label>
+    <textarea id="codeEditor" rows="17" style="width:100%;margin-top:8px;padding:13px;border:1px solid var(--line);border-radius:10px;font:13px/1.6 ui-monospace,Consolas,monospace" spellcheck="false">public class Main {
+    public static void main(String[] args) {
+        String input = "selenium";
+        // Write your logic here
+    }
+}</textarea>
+    <div class="actions"><button class="primary" onclick="copyCode()">Copy code</button><button class="secondary" onclick="loadCodeTask()">Reset editor</button></div>
+    <p class="muted" id="copyStatus" aria-live="polite"></p>
+   </div>
+   <div class="card">
+    <h3>How to use this workspace</h3>
+    <ol><li>Read the problem and identify the input and expected output.</li><li>Write your own solution in the editor.</li><li>Copy it into Eclipse and run it as a Java application.</li><li>Test normal, boundary and empty inputs.</li><li>Explain the time and space complexity where relevant.</li></ol>
+    <div class="callout warn"><b>Important:</b> The website editor stores no server-side code and does not execute Java. Use Eclipse to compile and run your solution safely.</div>
+    <h3>Interview habit</h3><p>Before coding, explain your approach. After coding, walk through one example and mention edge cases.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="mock">
+  <div class="sectionhead"><div><h2>SDET mock interview</h2><p>Answer aloud first, then reveal the interviewer checklist and rate your answer.</p></div><span class="pill" id="mockCount">Question 1</span></div>
+  <div class="card" id="mockCard"></div>
+ </section>
+
+ <section class="page" id="progress">
+  <div class="sectionhead"><div><h2>My progress</h2><p>Your completion status is stored in this browser on this device.</p></div><button class="secondary" onclick="resetProgress()">Reset progress</button></div>
+  <div class="card"><h3>Learning path completion</h3><div id="progressList"></div></div>
+ </section>
+ <div class="footer">SDET Academy · Personal interview preparation workspace · Progress stays in this browser</div>
+</main></div>
+<script>
+const modules=[
+ {id:'java',icon:'☕',name:'Java Programming',desc:'OOP, Strings, Collections, Exceptions, Streams and coding patterns.',topics:['OOP concepts','Strings','Collections Framework','Exception handling','Java 8 Streams','Coding problems']},
+ {id:'selenium',icon:'🌐',name:'Selenium WebDriver',desc:'Locators, waits, browser controls, POM and robust UI automation.',topics:['Selenium fundamentals','Locators: XPath & CSS','Waits and synchronization','Web elements and dropdowns','Windows, frames and alerts','POM and PageFactory','Grid and advanced scenarios']},
+ {id:'testng',icon:'🧪',name:'TestNG',desc:'Lifecycle, XML, attributes, DataProvider, parallel runs, listeners and reports.',topics:['Lifecycle & Annotations','testng.xml: Suite, Test & Class','@Test Attributes','Assertions: Hard vs Soft','Grouping','Parameters & DataProvider','Parallel Execution','Listeners','Retry Mechanism','Reporting','Factory & Maven Surefire','Mock Interview']},
+ {id:'api',icon:'🔌',name:'API Testing',desc:'HTTP fundamentals, REST concepts, validation and Rest Assured.',topics:['HTTP and REST fundamentals','Methods, status codes and headers','Request and response validation','Authentication','Rest Assured basics','Serialization and deserialization']},
+ {id:'sql',icon:'🗄️',name:'SQL & Database',desc:'Queries, joins, grouping, subqueries and database validation.',topics:['SELECT and filtering','Joins','GROUP BY and aggregate functions','Subqueries','Constraints and indexes','JDBC database validation']},
+ {id:'framework',icon:'🏗️',name:'Framework & Tools',desc:'Build maintainable automation frameworks and delivery pipelines.',topics:['Automation framework architecture','Maven and dependencies','Cucumber and BDD','Git and branching','CI/CD pipeline basics','Framework design interview']},
+];
+const testngLesson=`
+<div class="eyebrow">TESTNG · TOPIC 01 OF 12</div><h1>TestNG Lifecycle & Annotations</h1><p class="muted">Understand what runs, when it runs, and how to organize setup, test execution and cleanup.</p>
+<div class="callout"><b>Interview-ready definition</b><br>TestNG is a Java testing framework. Its lifecycle is the ordered execution of configuration methods and test methods. Annotations tell TestNG when those methods should run.</div>
+<h2 id="what">1. What is TestNG?</h2><p>TestNG means <b>Test Next Generation</b>. It helps us organize, configure, execute and report automated tests. It works with Java and integrates with Selenium, Maven and CI tools.</p>
+<h2 id="lifecycle">2. What is a test lifecycle?</h2><p>A lifecycle is the sequence of events around a test run: initialize resources, execute tests, then release resources. In Selenium automation, this often means starting the browser, running test methods and closing the browser.</p>
+<h2 id="annotations">3. Important TestNG annotations</h2><div class="tablewrap"><table><thead><tr><th>Annotation</th><th>Purpose</th><th>Execution scope</th></tr></thead><tbody>
+<tr><td><code>@BeforeSuite</code></td><td>Runs before all tests in the suite.</td><td>Once per suite</td></tr>
+<tr><td><code>@BeforeTest</code></td><td>Runs before the first test method in a &lt;test&gt; section of testng.xml.</td><td>Once per &lt;test&gt; tag</td></tr>
+<tr><td><code>@BeforeClass</code></td><td>Runs before the first test method in the current class.</td><td>Once per class</td></tr>
+<tr><td><code>@BeforeMethod</code></td><td>Runs before each @Test method.</td><td>Before every test method</td></tr>
+<tr><td><code>@Test</code></td><td>Marks a method as a test method.</td><td>Test execution</td></tr>
+<tr><td><code>@AfterMethod</code></td><td>Runs after each @Test method.</td><td>After every test method</td></tr>
+<tr><td><code>@AfterClass</code></td><td>Runs after all test methods in the current class.</td><td>Once per class</td></tr>
+<tr><td><code>@AfterTest</code></td><td>Runs after the test methods in a &lt;test&gt; section.</td><td>Once per &lt;test&gt; tag</td></tr>
+<tr><td><code>@AfterSuite</code></td><td>Runs after all tests in the suite have completed.</td><td>Once per suite</td></tr>
+</tbody></table></div>
+<div class="callout warn"><b>Important distinction:</b> <code>@BeforeTest</code> and <code>@AfterTest</code> refer to the XML <code>&lt;test&gt;</code> block. They do not mean before and after each Java <code>@Test</code> method. Use <code>@BeforeMethod</code> and <code>@AfterMethod</code> for that.</div>
+<h2 id="flow">4. Typical execution flow</h2><p>For a simple suite containing one XML test, one class and two test methods, the conceptual order is:</p>
+<div class="flow"><span>Start suite</span><b>↓</b><span>@BeforeSuite</span><b>↓</b><span>@BeforeTest</span><b>↓</b><span>@BeforeClass</span><b>↓</b><span>@BeforeMethod → @Test (test 1) → @AfterMethod</span><b>↓</b><span>@BeforeMethod → @Test (test 2) → @AfterMethod</span><b>↓</b><span>@AfterClass</span><b>↓</b><span>@AfterTest</span><b>↓</b><span>@AfterSuite → End suite</span></div>
+<div class="callout"><b>Remember:</b> Method-level setup and teardown repeat for every test method. Class-level and suite-level configuration methods run at their respective scopes. Dependencies, priorities, groups, parallel execution and multiple XML classes can affect the overall run order.</div>
+<h2 id="code">5. Simple Java example</h2><pre>import org.testng.annotations.*;
+
+public class LoginTest {
+
+    @BeforeSuite
+    public void beforeSuite() {
+        System.out.println("Start suite");
+    }
+
+    @BeforeClass
+    public void beforeClass() {
+        System.out.println("Initialize test class");
+    }
+
+    @BeforeMethod
+    public void setUp() {
+        System.out.println("Open browser / prepare test");
+    }
+
+    @Test
+    public void validLoginTest() {
+        System.out.println("Execute valid login test");
+    }
+
+    @Test
+    public void invalidLoginTest() {
+        System.out.println("Execute invalid login test");
+    }
+
+    @AfterMethod
+    public void tearDown() {
+        System.out.println("Capture result / close test browser");
+    }
+
+    @AfterClass
+    public void afterClass() {
+        System.out.println("Class cleanup");
+    }
+
+    @AfterSuite
+    public void afterSuite() {
+        System.out.println("Finish suite / flush report");
+    }
+}</pre>
+<p class="muted">This example intentionally leaves out @BeforeTest and @AfterTest so you can focus on the Java class lifecycle. Add them when you run the class through a testng.xml &lt;test&gt; block.</p>
+<h2 id="real">6. Real-time Selenium framework usage</h2><div class="tablewrap"><table><tr><th>Annotation</th><th>Typical automation task</th></tr><tr><td>@BeforeSuite</td><td>Load shared configuration or initialize a suite-level report.</td></tr><tr><td>@BeforeClass</td><td>Prepare class-level test data or page objects.</td></tr><tr><td>@BeforeMethod</td><td>Launch browser, navigate to application, prepare a clean state.</td></tr><tr><td>@Test</td><td>Perform user actions and assert expected results.</td></tr><tr><td>@AfterMethod</td><td>Capture failure evidence and perform test cleanup.</td></tr><tr><td>@AfterClass</td><td>Release class-scoped resources.</td></tr><tr><td>@AfterSuite</td><td>Flush reports and close suite-level resources.</td></tr></table></div>
+<div class="callout success"><b>Framework design tip:</b> Choose resource scope deliberately. A browser created for every test method gives stronger isolation; a shared browser may be faster but requires careful state cleanup. In parallel tests, avoid sharing a non-thread-safe WebDriver instance.</div>
+<h2 id="interview">7. Interview quick questions</h2><ol><li><b>What is the difference between @BeforeMethod and @BeforeClass?</b><br>@BeforeMethod runs before every test method; @BeforeClass runs once before the first test method in that class.</li><li><b>Does @AfterMethod run if a test fails?</b><br>Normally, yes. It is a configuration method that runs after the test method, including when the test fails.</li><li><b>What is the difference between @BeforeTest and @BeforeMethod?</b><br>@BeforeTest is scoped to an XML &lt;test&gt; block; @BeforeMethod is scoped to each @Test method.</li><li><b>Can we have multiple @BeforeMethod methods?</b><br>Yes, but do not rely on their source-code order. Use clear design and dependencies only when necessary.</li></ol>
+<h2 id="summary">8. Quick revision</h2><ul><li><code>@Before...</code> annotations are configuration methods that prepare the test.</li><li><code>@Test</code> marks the actual test.</li><li><code>@After...</code> annotations perform cleanup after the relevant scope.</li><li>Method = each test; Class = each class; Test = XML &lt;test&gt;; Suite = entire suite.</li></ul>
+<div class="actions"><button class="primary" onclick="markDone('testng','Lifecycle & Annotations')">✓ Mark topic completed</button><button class="secondary" onclick="showPage('quiz')">Take knowledge check →</button></div>`;
+const qa=[
+['What is TestNG?','TestNG is a Java testing framework used to organize, configure, execute and report tests.'],
+['What is the TestNG lifecycle?','The ordered execution of configuration methods and test methods during a test run.'],
+['@BeforeMethod vs @BeforeClass?','@BeforeMethod runs before every @Test method; @BeforeClass runs once before the first test method in a class.'],
+['@BeforeTest vs @BeforeSuite?','@BeforeTest runs before an XML <test> block; @BeforeSuite runs once before the entire suite.'],
+['Does @AfterMethod run after a failed test?','Normally yes. It runs after each test method, whether that test passes or fails.'],
+['Where do you initialize WebDriver?','Often in @BeforeMethod for a fresh browser per test, or at a broader scope if the framework design intentionally shares it.'],
+['Where do you capture screenshots?','Commonly in @AfterMethod after checking the test result, before closing the driver.'],
+['What is @Test?','It marks a method as a TestNG test method.'],
+['What is the difference between hard and soft assertions?','A hard assertion stops the current test method on failure; a soft assertion records failures and reports them when assertAll() is called.'],
+['What is DataProvider?','It supplies multiple sets of data to a TestNG test method, commonly for data-driven testing.']
+];
+const coding=[
+['Reverse a string','Given "selenium", return "muineles". Practise using a loop, StringBuilder and character array.','String input = "selenium";\nString reversed = new StringBuilder(input).reverse().toString();\nSystem.out.println(reversed);'],
+['Find duplicate values in a list','Given [10, 20, 10, 30, 20], print the values that occur more than once.','Set<Integer> seen = new HashSet<>();\nSet<Integer> duplicates = new LinkedHashSet<>();\nfor (int n : numbers) {\n    if (!seen.add(n)) duplicates.add(n);\n}\nSystem.out.println(duplicates);'],
+['Find the highest number','Given an integer array, find the maximum without sorting.','int max = numbers[0];\nfor (int n : numbers) {\n    if (n > max) max = n;\n}\nSystem.out.println(max);'],
+['Count character frequency','Given a string, count how many times each character appears.','Map<Character, Integer> count = new LinkedHashMap<>();\nfor (char ch : input.toCharArray()) {\n    count.put(ch, count.getOrDefault(ch, 0) + 1);\n}\nSystem.out.println(count);'],
+['Selenium: collect all result titles','Find all product result containers and read each title relative to its container.','List<WebElement> cards = driver.findElements(\n    By.cssSelector(\"[data-component-type=\'s-search-result\']\"));\nfor (WebElement card : cards) {\n    List<WebElement> title = card.findElements(By.cssSelector(\"h2\"));\n    if (!title.isEmpty()) System.out.println(title.get(0).getText());\n}']
+];
+const quiz=[
+{q:'Which annotation runs before every @Test method?',o:['@BeforeSuite','@BeforeClass','@BeforeMethod','@BeforeTest'],a:2,e:'@BeforeMethod is executed before each individual test method.'},
+{q:'What does @BeforeTest refer to?',o:['Before each Java @Test method','Before an XML <test> block','Before each class','Before the whole suite'],a:1,e:'It is scoped to the <test> element in testng.xml.'},
+{q:'Which annotation runs once after the entire suite?',o:['@AfterMethod','@AfterClass','@AfterTest','@AfterSuite'],a:3,e:'@AfterSuite runs after all tests in the suite finish.'},
+{q:'Where would you commonly put per-test browser setup?',o:['@BeforeMethod','@AfterSuite','@AfterClass','@Test only'],a:0,e:'@BeforeMethod provides a fresh setup before each test method.'},
+{q:'Which annotation marks a method as a test case?',o:['@TestNG','@Run','@Test','@BeforeTest'],a:2,e:'@Test marks a method as a TestNG test method.'}
+];
+let currentLesson='testng',answers={},submitted=false;
+function getDone(){try{return JSON.parse(localStorage.getItem('sdetDone')||'{}')}catch(e){return {}}}
+function saveDone(d){localStorage.setItem('sdetDone',JSON.stringify(d));updateStats()}
+function updateStats(){let d=getDone(),n=Object.values(d).filter(Boolean).length,total=modules.reduce((s,m)=>s+m.topics.length,0);document.getElementById('doneCount').textContent=n;document.getElementById('percent').textContent=Math.round(n/total*100)+'%';document.getElementById('overallBar').style.width=(n/total*100)+'%';}
+function markDone(mid,topic){let d=getDone();d[mid+':'+topic]=true;saveDone(d);alert('Topic marked as completed. Your progress has been saved in this browser.');renderModules();renderProgress();}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',learn:'Learning paths',lessonPage:'Lesson',practice:'Coding practice',interview:'Interview Q&A',quiz:'Mock tests',daily:'Daily plan',playground:'Code workspace',mock:'Mock interview',progress:'My progress'};document.getElementById('crumb').textContent=names[id]||'Workspace';if(id==='progress')renderProgress();if(id==='quiz')renderQuiz();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function moduleCard(m){let d=getDone(),done=m.topics.filter(t=>d[m.id+':'+t]).length;return `<div class="module"><div class="modtop"><div class="modicon">${m.icon}</div><span class="tag">${done}/${m.topics.length} DONE</span></div><h3>${m.name}</h3><p>${m.desc}</p><div class="progress"><i style="width:${done/m.topics.length*100}%"></i></div><div class="modbottom"><span>${m.topics.length} topics</span><button class="openbtn" onclick="openModule('${m.id}')">Explore →</button></div></div>`}
+function renderModules(){let q=(document.getElementById('moduleSearch')?.value||'').toLowerCase();let filtered=modules.filter(m=>(m.name+' '+m.desc).toLowerCase().includes(q));document.getElementById('allModules').innerHTML=filtered.map(moduleCard).join('');document.getElementById('dashModules').innerHTML=modules.slice(0,3).map(moduleCard).join('')+`<div class="module"><div class="modtop"><div class="modicon">🛒</div><span class="tag">REAL-WORLD PROJECT</span></div><h3>Amazon E-commerce Automation</h3><p>Build an end-to-end Java, Selenium and TestNG portfolio project.</p><div class="modbottom"><span>15+ scenarios</span><button class="openbtn" onclick="showPage('amazon')">Explore →</button></div></div>`}
+function openModule(id){if(id==='testng'){openLesson(id);return}let m=modules.find(x=>x.id===id);let d=getDone();document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">LEARNING PATH</div><h1>${m.icon} ${m.name}</h1><p class="muted">${m.desc}</p><div class="callout">This path is included in your study roadmap. The topic checklist below helps you track your progress. Detailed lesson content will be added topic by topic.</div><h2>Topics</h2>${m.topics.map(t=>`<div class="question"><b>${t}</b><p>${d[id+':'+t]?'✓ Completed':'Not completed yet'}</p><div class="actions"><button class="secondary" onclick="markDone('${id}',${JSON.stringify(t).replace(/'/g,"&#39;")})">Mark completed</button></div></div>`).join('')}`;document.getElementById('tocLinks').innerHTML='<button class="active">Topics</button>';showPage('lessonPage')}
+function openLesson(id){currentLesson=id;document.getElementById('lessonContent').innerHTML=testngLesson;let ids=['what','lifecycle','annotations','flow','code','real','interview','summary'],labels=['What is TestNG?','What is a lifecycle?','Important annotations','Execution flow','Java example','Selenium framework use','Interview questions','Quick revision'];document.getElementById('tocLinks').innerHTML=ids.map((x,i)=>`<button onclick="document.getElementById('${x}').scrollIntoView({behavior:'smooth'});document.querySelectorAll('#tocLinks button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${labels[i]}</button>`).join('');showPage('lessonPage')}
+function renderQA(){let q=(document.getElementById('qaSearch')?.value||'').toLowerCase();document.getElementById('qaList').innerHTML=qa.filter(x=>x.join(' ').toLowerCase().includes(q)).map((x,i)=>`<div class="question"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}
+function renderCoding(){document.getElementById('codingList').innerHTML=coding.map((x,i)=>`<div class="question"><h3>${i+1}. ${x[0]}</h3><p>${x[1]}</p><details style="margin-top:12px"><summary style="cursor:pointer;color:#2459d3;font-weight:700">Show one possible solution</summary><pre>${x[2].replace(/</g,'&lt;')}</pre></details></div>`).join('')}
+function renderQuiz(){answers={};submitted=false;document.getElementById('quizArea').innerHTML=quiz.map((q,i)=>`<div class="question" style="border:0;box-shadow:none;padding:8px 0"><h3>${i+1}. ${q.q}</h3>${q.o.map((o,j)=>`<button class="quizopt" id="q${i}o${j}" onclick="pick(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="feedback${i}"></div></div>`).join('')+'<button class="primary" onclick="submitQuiz()">Submit answers</button> <button class="secondary" onclick="renderQuiz()">Try again</button>'}
+function pick(i,j){if(submitted)return;answers[i]=j;quiz[i].o.forEach((_,k)=>document.getElementById('q'+i+'o'+k).classList.toggle('selected',k===j))}
+function submitQuiz(){if(Object.keys(answers).length<quiz.length){alert('Please answer all five questions first.');return}submitted=true;let score=0;quiz.forEach((q,i)=>{let ok=answers[i]===q.a;if(ok)score++;document.getElementById('feedback'+i).innerHTML=`<div class="feedback" style="background:${ok?'#eefaf4':'#fff2ef'};color:${ok?'#116b4a':'#a13b2d'}">${ok?'Correct.':'Not quite.'} ${q.e}</div>`});document.getElementById('quizArea').insertAdjacentHTML('afterbegin',`<div class="callout ${score>=4?'success':'warn'}"><b>Your score: ${score}/${quiz.length}</b> · ${score===5?'Excellent work!':score>=3?'Good effort. Review the explanations.':'Revise the lesson and try again.'}</div>`)}
+function renderProgress(){let d=getDone();document.getElementById('progressList').innerHTML=modules.map(m=>{let n=m.topics.filter(t=>d[m.id+':'+t]).length;return `<div style="padding:13px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between"><b>${m.icon} ${m.name}</b><span class="muted">${n}/${m.topics.length}</span></div><div class="progress"><i style="width:${n/m.topics.length*100}%"></i></div></div>`}).join('')}
+function resetProgress(){if(confirm('Reset all topic completion saved in this browser?')){localStorage.removeItem('sdetDone');updateStats();renderProgress();renderModules()}}
+
+const dailyItems=[
+ ['Concept learning','20 min','Study one focused topic from Java, Selenium or TestNG.'],
+ ['Hands-on coding','25 min','Write one Java program or automate one small UI interaction.'],
+ ['Framework practice','20 min','Improve one reusable framework component or review a test.'],
+ ['Interview answers','15 min','Explain two concepts aloud with a real automation example.'],
+ ['Revision','10 min','Review mistakes and write down one takeaway.']
+];
+const mockQuestions=[
+ {topic:'Java',q:'Explain the four pillars of OOP with examples from an automation framework.',points:['Encapsulation: keep page locators and actions together behind methods.','Inheritance: share common setup or utilities carefully.','Polymorphism: use interfaces or overridden methods for interchangeable behaviour.','Abstraction: expose useful actions while hiding implementation details.','Give a concrete example and discuss trade-offs.']},
+ {topic:'Selenium',q:'What is the difference between implicit wait and explicit wait?',points:['Implicit wait applies globally to element location calls.','Explicit wait waits for a specific condition.','Avoid mixing wait strategies without a clear reason.','Give an example such as waiting for an element to be clickable.']},
+ {topic:'TestNG',q:'How do you capture a screenshot when a test fails?',points:['Use an ITestListener or an @AfterMethod result check.','Capture before quitting the driver.','Use TakesScreenshot and save with a unique test name and timestamp.','Attach or link the evidence in the report.']},
+ {topic:'Framework',q:'Explain the architecture of your Selenium automation framework.',points:['Separate tests, page objects, driver management, utilities and test data.','Use configuration for environment-specific values.','Use TestNG for execution and listeners for evidence/report hooks.','Explain how Maven and CI execute the suite.']},
+ {topic:'Java Collections',q:'How would you find duplicate values in a List?',points:['Use a Set to track values already seen.','If add() returns false, the value is a duplicate.','Use LinkedHashSet if insertion order matters.','Discuss complexity: typically O(n) time with hash-based sets.']},
+ {topic:'API',q:'What do you validate in an API response?',points:['HTTP status code and response headers.','Response body fields, schema and business rules.','Response time where an agreed threshold exists.','Negative cases, authentication and relevant data persistence.']},
+ {topic:'SQL',q:'Explain INNER JOIN versus LEFT JOIN.',points:['INNER JOIN returns matching rows from both tables.','LEFT JOIN returns every left-table row and matching right-table data.','Unmatched right-side columns appear as NULL.','Use a small table example to explain.']}
+];
+let mockIndex=0;
+function renderDaily(){
+ const saved=JSON.parse(localStorage.getItem('sdetDaily')||'{}');
+ document.getElementById('dailyTasks').innerHTML=dailyItems.map((x,i)=>`<label class="dailyrow"><input type="checkbox" ${saved[i]?'checked':''} onchange="toggleDaily(${i},this.checked)"><span><b>${x[0]}</b> <span class="tag">${x[1]}</span><small>${x[2]}</small></span></label>`).join('');
+ updateDaily();
+}
+function toggleDaily(i,v){let s=JSON.parse(localStorage.getItem('sdetDaily')||'{}');s[i]=v;localStorage.setItem('sdetDaily',JSON.stringify(s));updateDaily()}
+function updateDaily(){let s=JSON.parse(localStorage.getItem('sdetDaily')||'{}'),n=dailyItems.filter((_,i)=>s[i]).length;document.getElementById('dailyBar').style.width=(n/dailyItems.length*100)+'%';document.getElementById('dailySummary').textContent=`${n} of ${dailyItems.length} tasks completed today`;}
+function resetDaily(){localStorage.removeItem('sdetDaily');renderDaily()}
+const codeTasks={
+ reverse:{prompt:'Write a Java program to reverse "selenium" without using a built-in reverse method.',code:'public class Main {\\n    public static void main(String[] args) {\\n        String input = "selenium";\\n        String reversed = "";\\n        for (int i = input.length() - 1; i >= 0; i--) {\\n            reversed += input.charAt(i);\\n        }\\n        System.out.println(reversed);\\n    }\\n}'},
+ duplicates:{prompt:'Given int[] numbers = {10, 20, 10, 30, 20}, print duplicate values only once.',code:'import java.util.*;\\n\\npublic class Main {\\n    public static void main(String[] args) {\\n        int[] numbers = {10, 20, 10, 30, 20};\\n        Set<Integer> seen = new HashSet<>();\\n        Set<Integer> duplicates = new LinkedHashSet<>();\\n        for (int n : numbers) {\\n            if (!seen.add(n)) duplicates.add(n);\\n        }\\n        System.out.println(duplicates);\\n    }\\n}'},
+ frequency:{prompt:'Count the frequency of each character in the string "automation".',code:'import java.util.*;\\n\\npublic class Main {\\n    public static void main(String[] args) {\\n        String input = "automation";\\n        Map<Character, Integer> counts = new LinkedHashMap<>();\\n        for (char ch : input.toCharArray()) {\\n            counts.put(ch, counts.getOrDefault(ch, 0) + 1);\\n        }\\n        System.out.println(counts);\\n    }\\n}'},
+ palindrome:{prompt:'Check whether the string "madam" is a palindrome, ignoring letter case.',code:'public class Main {\\n    public static void main(String[] args) {\\n        String input = "madam";\\n        String reversed = new StringBuilder(input).reverse().toString();\\n        System.out.println(input.equalsIgnoreCase(reversed));\\n    }\\n}'},
+ max:{prompt:'Find the maximum value in int[] numbers = {12, 45, 7, 89, 23} without sorting.',code:'public class Main {\\n    public static void main(String[] args) {\\n        int[] numbers = {12, 45, 7, 89, 23};\\n        int max = numbers[0];\\n        for (int n : numbers) {\\n            if (n > max) max = n;\\n        }\\n        System.out.println(max);\\n    }\\n}'}
+};
+function loadCodeTask(){let k=document.getElementById('codeTask').value,t=codeTasks[k];document.getElementById('codePrompt').textContent=t.prompt;document.getElementById('codeEditor').value=t.code;document.getElementById('copyStatus').textContent=''}
+async function copyCode(){let value=document.getElementById('codeEditor').value;try{await navigator.clipboard.writeText(value);document.getElementById('copyStatus').textContent='Code copied.'}catch(e){document.getElementById('codeEditor').select();document.getElementById('copyStatus').textContent='Select the code and copy it using Ctrl+C.'}}
+function renderMock(){let q=mockQuestions[mockIndex];document.getElementById('mockCount').textContent=`Question ${mockIndex+1} of ${mockQuestions.length}`;document.getElementById('mockCard').innerHTML=`<span class="tag">${q.topic}</span><h2 style="margin-top:12px">${q.q}</h2><p class="muted">Take 1–2 minutes to answer aloud before revealing the checklist.</p><button class="primary" onclick="document.getElementById('mockPoints').hidden=false">Reveal answer checklist</button><div id="mockPoints" class="mockanswer" hidden><b>Points a strong answer should cover:</b><ul>${q.points.map(p=>`<li>${p}</li>`).join('')}</ul></div><h3>How would you rate your answer?</h3><div class="ratingrow"><button onclick="rateMock('Needs revision')">Needs revision</button><button onclick="rateMock('Good')">Good</button><button onclick="rateMock('Strong')">Strong</button></div><p id="mockRating" class="muted" aria-live="polite"></p><div class="actions"><button class="secondary" onclick="prevMock()" ${mockIndex===0?'disabled':''}>Previous</button><button class="primary" onclick="nextMock()">${mockIndex===mockQuestions.length-1?'Restart interview':'Next question →'}</button></div>`}
+function rateMock(r){let h=JSON.parse(localStorage.getItem('sdetMockRatings')||'{}');h[mockIndex]=r;localStorage.setItem('sdetMockRatings',JSON.stringify(h));document.getElementById('mockRating').textContent='Self-rating saved: '+r}
+function nextMock(){mockIndex=(mockIndex+1)%mockQuestions.length;renderMock()}
+function prevMock(){mockIndex=Math.max(0,mockIndex-1);renderMock()}
+
+renderModules();renderQA();renderCoding();updateStats();renderDaily();renderMock();
+</script>
+</body></html>
