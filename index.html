@@ -370,7 +370,36 @@ function getDone(){try{return JSON.parse(localStorage.getItem('sdetDone')||'{}')
 function saveDone(d){localStorage.setItem('sdetDone',JSON.stringify(d));updateStats()}
 function updateStats(){let d=getDone(),n=Object.values(d).filter(Boolean).length,total=modules.reduce((s,m)=>s+m.topics.length,0);document.getElementById('doneCount').textContent=n;document.getElementById('percent').textContent=Math.round(n/total*100)+'%';document.getElementById('overallBar').style.width=(n/total*100)+'%';}
 function markDone(mid,topic){let d=getDone();d[mid+':'+topic]=true;saveDone(d);alert('Topic marked as completed. Your progress has been saved in this browser.');renderModules();renderProgress();}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',learn:'Learning paths',lessonPage:'Lesson',practice:'Coding practice',interview:'Interview Q&A',quiz:'Mock tests',daily:'Daily plan',playground:'Code workspace',mock:'Mock interview',progress:'My progress'};document.getElementById('crumb').textContent=names[id]||'Workspace';if(id==='progress')renderProgress();if(id==='quiz')renderQuiz();window.scrollTo(0,0)}
+
+function captureViewState(){
+ const active=document.querySelector('.page.active');
+ return {page:active?.id||'dashboard',lesson:document.getElementById('lessonContent')?.innerHTML||'',toc:document.getElementById('tocLinks')?.innerHTML||'',crumb:document.getElementById('crumb')?.textContent||'Workspace',scroll:window.scrollY||0};
+}
+function saveViewBeforeChange(){
+ try{history.pushState(captureViewState(),'','#'+(document.querySelector('.page.active')?.id||'dashboard'))}catch(e){}
+}
+function restoreViewState(state){
+ if(!state)return;
+ if(state.lesson!==undefined&&document.getElementById('lessonContent'))document.getElementById('lessonContent').innerHTML=state.lesson;
+ if(state.toc!==undefined&&document.getElementById('tocLinks'))document.getElementById('tocLinks').innerHTML=state.toc;
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===state.page));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page));
+ if(document.getElementById('crumb'))document.getElementById('crumb').textContent=state.crumb||'Workspace';
+ if(state.page==='progress')renderProgress();
+ window.scrollTo(0,state.scroll||0);
+}
+try{if(!history.state||!history.state.page)history.replaceState(captureViewState(),'','#dashboard')}catch(e){}
+window.addEventListener('popstate',event=>restoreViewState(event.state));
+function showPage(id){
+ const current=document.querySelector('.page.active')?.id;
+ if(current!==id)saveViewBeforeChange();
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ let names={dashboard:'Dashboard',learn:'Learning paths',lessonPage:'Lesson',practice:'Coding practice',interview:'Interview Q&A',quiz:'Mock tests',daily:'Daily plan',playground:'Code workspace',mock:'Mock interview',progress:'My progress'};
+ document.getElementById('crumb').textContent=names[id]||'Workspace';
+ if(id==='progress')renderProgress();if(id==='quiz')renderQuiz();window.scrollTo(0,0);
+}
+
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function moduleCard(m){let d=getDone(),done=m.topics.filter(t=>d[m.id+':'+t]).length;return `<div class="module"><div class="modtop"><div class="modicon">${m.icon}</div><span class="tag">${done}/${m.topics.length} DONE</span></div><h3>${m.name}</h3><p>${m.desc}</p><div class="progress"><i style="width:${done/m.topics.length*100}%"></i></div><div class="modbottom"><span>${m.topics.length} topics</span><button class="openbtn" onclick="openModule('${m.id}')">Explore →</button></div></div>`}
 function renderModules(){let q=(document.getElementById('moduleSearch')?.value||'').toLowerCase();let filtered=modules.filter(m=>(m.name+' '+m.desc).toLowerCase().includes(q));document.getElementById('allModules').innerHTML=filtered.map(moduleCard).join('');document.getElementById('dashModules').innerHTML=modules.slice(0,3).map(moduleCard).join('')+`<div class="module"><div class="modtop"><div class="modicon">🛒</div><span class="tag">REAL-WORLD PROJECT</span></div><h3>Amazon E-commerce Automation</h3><p>Build an end-to-end Java, Selenium and TestNG portfolio project.</p><div class="modbottom"><span>15+ scenarios</span><button class="openbtn" onclick="showPage('amazon')">Explore →</button></div></div>`}
@@ -534,6 +563,7 @@ const seleniumTopicData = {
  }
 };
 function openSeleniumTopic(topic){
+ saveViewBeforeChange();
  if(topic==='CSS Selectors'){openCssLesson();return}
  const d=seleniumTopicData[topic];
  if(!d){openSeleniumPath();return}
@@ -545,6 +575,7 @@ function openSeleniumTopic(topic){
  showPage('lessonPage');
 }
 function openSeleniumPath(){
+ saveViewBeforeChange();
  const m=modules.find(x=>x.id==='selenium'),d=getDone();
  document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">LEARNING PATH · 13 TOPICS</div><h1>🌐 Selenium WebDriver</h1><p class="muted">A structured course from browser fundamentals to advanced framework-ready interactions.</p><div class="callout">Open each lesson, study the concept and Java example, then mark it completed. Your progress is saved in this browser.</div><div class="modules">${m.topics.map((t,i)=>`<div class="module"><div class="modtop"><div class="modicon">${i===0?'🌐':i===1?'🎯':i===2?'🔎':i===5?'⏱️':i===6?'⬇️':i===7?'🪟':i===8?'🗂️':i===9?'🖱️':i===10?'⚡':'📘'}</div><span class="tag">${d['selenium:'+t]?'COMPLETED':'TOPIC '+String(i+1).padStart(2,'0')}</span></div><h3>${t}</h3><p>${d['selenium:'+t]?'You have marked this topic complete.':'Study the explanation, practical Java code and interview checks.'}</p><div class="modbottom"><span>${d['selenium:'+t]?'✓ Done':'Lesson'}</span><button class="openbtn" onclick="openSeleniumTopic('${t.replace(/'/g,"\\'")}')">Open lesson →</button></div></div>`).join('')}</div>`;
  document.getElementById('tocLinks').innerHTML='<button class="active">Selenium topics</button>';
@@ -558,6 +589,7 @@ function openModule(id){
  openTopicPath(id);
 }
 function openTopicPath(id){
+ saveViewBeforeChange();
  const m=modules.find(x=>x.id===id);if(!m)return;
  const d=getDone();
  document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">LEARNING PATH · ${m.topics.length} TOPICS</div><h1>${m.icon} ${m.name}</h1><p class="muted">${m.desc}</p><div class="callout">Study each topic in sequence. Every lesson includes a clear definition, why it matters in SDET work, practical examples, interview checks and a completion control. Your progress is saved in this browser.</div><div class="modules">${m.topics.map((t,i)=>`<div class="module"><div class="modtop"><div class="modicon">${m.icon}</div><span class="tag">${d[id+':'+t]?'COMPLETED':'TOPIC '+String(i+1).padStart(2,'0')}</span></div><h3>${t}</h3><p>${d[id+':'+t]?'You have marked this topic complete.':'Open the lesson for concepts, practical examples and interview questions.'}</p><div class="modbottom"><span>${d[id+':'+t]?'✓ Done':'Lesson'}</span><button class="openbtn" onclick="openGeneralTopic('${id}','${t.replace(/'/g,"\\'")}')">Open lesson →</button></div></div>`).join('')}</div>`;
@@ -692,6 +724,7 @@ const generalLessonData = {
  }
 };
 function openGeneralTopic(moduleId,topic){
+ saveViewBeforeChange();
  const m=modules.find(x=>x.id===moduleId),topicMap=generalLessonData[m.name]||{};
  const data=topicMap[topic];
  const fallback=[`This topic is part of ${m.name}. Learn its purpose, core terminology, practical workflow and how it fits into a maintainable automation solution.`,`It helps an SDET design, implement or validate reliable software and automation.`,`Understand the key concepts, when to use them, limitations, failure modes and how to verify the expected outcome.`,`Apply the concept to a realistic application flow. Describe the setup, action, expected result, negative case and evidence you would collect.`,`Define the concept, explain when you use it, and give a real project example with trade-offs.`];
@@ -701,13 +734,15 @@ function openGeneralTopic(moduleId,topic){
  document.getElementById('tocLinks').innerHTML='<button class="active">Lesson contents</button>';showPage('lessonPage');
 }
 function openCssLesson(){
+ saveViewBeforeChange();
  document.getElementById('lessonContent').innerHTML=cssSelectorLesson;
  const ids=['cssWhat','cssWhy','cssSyntax','cssCombine','cssSelenium','cssVsXpath','cssDebug','cssInterview','cssPractice'];
  const labels=['What is CSS?','Why use it?','Syntax reference','Combine selectors','Selenium usage','CSS vs XPath','Debugging','Interview questions','Practice'];
  document.getElementById('tocLinks').innerHTML=ids.map((x,i)=>`<button onclick="document.getElementById('${x}').scrollIntoView({behavior:'smooth'});document.querySelectorAll('#tocLinks button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${labels[i]}</button>`).join('');
  showPage('lessonPage')
 }
-function openLesson(id){currentLesson=id;document.getElementById('lessonContent').innerHTML=testngLesson;let ids=['what','lifecycle','annotations','flow','code','real','interview','summary'],labels=['What is TestNG?','What is a lifecycle?','Important annotations','Execution flow','Java example','Selenium framework use','Interview questions','Quick revision'];document.getElementById('tocLinks').innerHTML=ids.map((x,i)=>`<button onclick="document.getElementById('${x}').scrollIntoView({behavior:'smooth'});document.querySelectorAll('#tocLinks button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${labels[i]}</button>`).join('');showPage('lessonPage')}
+function openLesson(id){
+ saveViewBeforeChange();currentLesson=id;document.getElementById('lessonContent').innerHTML=testngLesson;let ids=['what','lifecycle','annotations','flow','code','real','interview','summary'],labels=['What is TestNG?','What is a lifecycle?','Important annotations','Execution flow','Java example','Selenium framework use','Interview questions','Quick revision'];document.getElementById('tocLinks').innerHTML=ids.map((x,i)=>`<button onclick="document.getElementById('${x}').scrollIntoView({behavior:'smooth'});document.querySelectorAll('#tocLinks button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${labels[i]}</button>`).join('');showPage('lessonPage')}
 function renderQA(){let q=(document.getElementById('qaSearch')?.value||'').toLowerCase();document.getElementById('qaList').innerHTML=qa.filter(x=>x.join(' ').toLowerCase().includes(q)).map((x,i)=>`<div class="question"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}
 function renderCoding(){document.getElementById('codingList').innerHTML=coding.map((x,i)=>`<div class="question"><h3>${i+1}. ${x[0]}</h3><p>${x[1]}</p><details style="margin-top:12px"><summary style="cursor:pointer;color:#2459d3;font-weight:700">Show one possible solution</summary><pre>${x[2].replace(/</g,'&lt;')}</pre></details></div>`).join('')}
 function renderQuiz(){answers={};submitted=false;document.getElementById('quizArea').innerHTML=quiz.map((q,i)=>`<div class="question" style="border:0;box-shadow:none;padding:8px 0"><h3>${i+1}. ${q.q}</h3>${q.o.map((o,j)=>`<button class="quizopt" id="q${i}o${j}" onclick="pick(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="feedback${i}"></div></div>`).join('')+'<button class="primary" onclick="submitQuiz()">Submit answers</button> <button class="secondary" onclick="renderQuiz()">Try again</button>'}
