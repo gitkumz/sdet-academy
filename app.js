@@ -318,6 +318,75 @@ public class TitleTest {
     draw();
   }
 
+  function javaPlatformTabs() {
+    return `
+      <div class="java-lesson-head">
+        <div class="java-breadcrumb">Learning Paths › Core Java Programming › <b>Java platform: JDK, JRE &amp; JVM</b></div>
+        <div class="java-title-row"><div><div class="eyebrow">JAVA FUNDAMENTALS · BEGINNER</div><h1>Java platform: JDK, JRE &amp; JVM</h1><p>Understand how Java source code is compiled and executed, and why this matters in an SDET project.</p></div><span class="java-read-time">◷ 20 min · Beginner</span></div>
+      </div>
+      <div class="java-tabs">
+        <button class="java-tab active" data-jp-tab="0">Overview</button><button class="java-tab" data-jp-tab="1">Explanation</button><button class="java-tab" data-jp-tab="2">Examples</button><button class="java-tab" data-jp-tab="3">Interview Q&amp;A</button><button class="java-tab" data-jp-tab="4">Practice</button>
+      </div>
+      <section class="java-panel active" data-jp-panel="0">
+        <div class="java-grid three">
+          <div class="java-card blue"><h3>🎯 In simple words</h3><p><b>JDK</b> gives developers the tools to build Java programs.</p><p><b>JRE</b> describes the environment needed to run Java programs.</p><p><b>JVM</b> loads and executes Java bytecode.</p></div>
+          <div class="java-card gold"><h3>💡 Simple analogy</h3><p>Think of source code as a recipe, the compiler as the translator, bytecode as the translated instructions, and the JVM as the engine that runs them.</p></div>
+          <div class="java-card green"><h3>✅ Learning goals</h3><ul><li>Differentiate JDK, JRE and JVM</li><li>Understand .java and .class files</li><li>Know compile vs run commands</li><li>Relate Java setup to Selenium + TestNG</li></ul></div>
+        </div>
+        <div class="java-card"><h3>The big picture</h3><div class="type-tree"><b>Java source (.java)</b><div class="tree-branches"><div><b>JDK compiler</b><small>javac compiles source</small></div><div><b>Bytecode (.class)</b><small>Portable instructions</small></div></div><b>JVM executes bytecode</b></div><p class="java-note">A compatible JVM is needed on each target platform. That is the key idea behind Java portability.</p></div>
+        <button class="btn" data-jp-go="1">Start explanation →</button>
+      </section>
+      <section class="java-panel" data-jp-panel="1">
+        <div class="java-card"><h3>1. JDK — Java Development Kit</h3><p>The JDK is used to develop Java applications. It includes tools such as <code>javac</code> (compiler), the Java launcher and runtime components.</p><h3>2. JRE — Java Runtime Environment</h3><p>The JRE is the runtime concept: the JVM plus libraries required to run Java applications. Modern Java distributions commonly bundle runtime components with the JDK; a separate JRE download is not always provided.</p><h3>3. JVM — Java Virtual Machine</h3><p>The JVM loads classes, verifies bytecode and executes it. It also manages runtime memory. A JIT compiler may optimise frequently executed code by compiling it into native instructions.</p></div>
+        <div class="java-card"><h3>Compare them</h3><div class="table-wrap"><table><tr><th>Term</th><th>Main purpose</th><th>Remember</th></tr><tr><td>JDK</td><td>Develop and compile</td><td>Includes javac and runtime components</td></tr><tr><td>JRE</td><td>Run Java applications</td><td>Runtime libraries + JVM concept</td></tr><tr><td>JVM</td><td>Execute bytecode</td><td>Loads, verifies and runs .class files</td></tr></table></div></div>
+        <div class="java-card purple"><h3>Important commands</h3><pre><code>java -version
+javac -version
+javac HelloSdet.java
+java HelloSdet</code></pre><p class="java-note"><code>javac</code> compiles. <code>java</code> launches the program.</p></div>
+        <button class="btn" data-jp-go="2">Next: Examples →</button>
+      </section>
+      <section class="java-panel" data-jp-panel="2">
+        <div class="java-card"><h3>Example 1 — compile and run a Java class</h3><pre><code>public class HelloSdet {
+    public static void main(String[] args) {
+        System.out.println("Hello, SDET Academy!");
+    }
+}
+
+// Compile: javac HelloSdet.java
+// Run:     java HelloSdet</code></pre><p class="java-note">Expected output: <b>Hello, SDET Academy!</b> Compilation creates <code>HelloSdet.class</code>.</p></div>
+        <div class="java-card"><h3>Example 2 — where it fits in an SDET project</h3><pre><code>Java test source
+      ↓ JDK compiler / Maven
+.class bytecode
+      ↓ JVM
+TestNG test execution
+      ↓
+Selenium client calls browser driver</code></pre><p>Your JDK compiles the framework and test classes. The JVM runs TestNG and your Selenium automation code.</p></div>
+        <div class="java-card green"><h3>Real-time troubleshooting</h3><p>If Maven works on one machine but fails in CI, compare <code>java -version</code>, <code>javac -version</code>, <code>JAVA_HOME</code>, PATH and the Maven compiler configuration. Make sure the IDE, Maven and CI use compatible Java versions.</p></div>
+        <button class="btn" data-jp-go="3">Next: Interview Q&amp;A →</button>
+      </section>
+      <section class="java-panel" data-jp-panel="3">
+        <div class="java-card"><h3>Basic</h3><div class="java-qa">What is JVM?<p>The Java Virtual Machine loads, verifies and executes Java bytecode.</p></div><div class="java-qa">What is bytecode?<p>Intermediate instructions generated by javac and stored in .class files.</p></div><h3>Intermediate</h3><div class="java-qa">Differentiate JDK, JRE and JVM.<p>JDK is the development kit, JRE is the runtime environment concept, and JVM executes bytecode.</p></div><div class="java-qa">Why is Java platform independent?<p>Java compiles to bytecode that can run on a compatible JVM on different operating systems.</p></div><h3>Advanced</h3><div class="java-qa">What is JIT?<p>Just-In-Time compilation optimises execution by compiling frequently used bytecode into native instructions at runtime.</p></div><div class="java-qa">How do you troubleshoot Java version mismatch in CI?<p>Check java and javac versions, JAVA_HOME, PATH, Maven compiler/toolchain settings and the CI agent JDK.</p></div></div>
+        <button class="btn" data-jp-go="4">Next: Practice →</button>
+      </section>
+      <section class="java-panel" data-jp-panel="4">
+        <div class="java-card"><h3>Quick quiz</h3><p id="jpQuestion">Question 1 of 5: Which command compiles a .java file?</p><div id="jpOptions"></div><div id="jpFeedback" class="feedback" hidden></div><button class="btn" id="jpCheck">Check answer</button> <button class="btn secondary" id="jpNext">Next question</button></div>
+        <div class="java-card"><h3>Hands-on practice</h3><ol><li>Run <code>java -version</code> and <code>javac -version</code>.</li><li>Create <code>HelloSdet.java</code>, compile it and run it.</li><li>Find the generated <code>.class</code> file.</li><li>Explain JDK → javac → bytecode → JVM in your own words.</li><li>Check which JDK your IDE and Maven use.</li></ol></div>
+        <div class="java-card green"><h3>Quick revision</h3><ul><li>JDK = development tools + runtime components.</li><li>JRE = runtime environment concept.</li><li>JVM = executes bytecode.</li><li>javac compiles; java runs.</li><li>Bytecode + compatible JVM enables portability.</li></ul><b>Interview one-liner:</b> The JDK provides development tools, javac compiles source into bytecode, and the JVM executes that bytecode.</div>
+        <button class="btn" id="jpFinish">Mark topic completed ✓</button>
+      </section>`;
+  }
+  function bindJavaPlatformTabs(mid, idx) {
+    function activate(n){document.querySelectorAll("[data-jp-tab]").forEach(function(b){b.classList.toggle("active",Number(b.dataset.jpTab)===n);});document.querySelectorAll("[data-jp-panel]").forEach(function(p){p.classList.toggle("active",Number(p.dataset.jpPanel)===n);});}
+    document.querySelectorAll("[data-jp-tab],[data-jp-go]").forEach(function(b){b.addEventListener("click",function(){activate(Number(b.dataset.jpTab!==undefined?b.dataset.jpTab:b.dataset.jpGo));});});
+    var qs=[{q:"Which command compiles a .java file?",o:["java","javac","jvm","jar"],a:1,e:"javac is the Java compiler."},{q:"Which component executes bytecode?",o:["JDK","JRE","JVM","Javadoc"],a:2,e:"The JVM loads and executes bytecode."},{q:"What file contains compiled bytecode?",o:[".java",".class",".txt",".html"],a:1,e:"javac produces .class files."},{q:"What does JIT stand for?",o:["Java Internal Tool","Just-In-Time","Java Interface Type","Joint Integration Test"],a:1,e:"JIT means Just-In-Time compilation."},{q:"What should you compare when Java versions differ in CI?",o:["Only browser version","java, javac, JAVA_HOME and Maven config","Only screen resolution","Only test name"],a:1,e:"Check runtime, compiler, environment and build configuration."}];
+    var qi=0,selected=-1;
+    function draw(){var q=qs[qi];document.getElementById("jpQuestion").textContent="Question "+(qi+1)+" of 5: "+q.q;document.getElementById("jpOptions").innerHTML=q.o.map(function(o,i){return '<label class="java-option"><input type="radio" name="jpOpt" value="'+i+'"> '+esc(o)+'</label>';}).join("");document.getElementById("jpFeedback").hidden=true;selected=-1;}
+    document.getElementById("jpOptions").addEventListener("change",function(e){if(e.target.name==="jpOpt")selected=Number(e.target.value);});
+    document.getElementById("jpCheck").addEventListener("click",function(){var q=qs[qi],f=document.getElementById("jpFeedback");f.hidden=false;f.className="feedback "+(selected===q.a?"ok":"bad");f.textContent=(selected===q.a?"Correct! ":"Try again. ")+q.e;});
+    document.getElementById("jpNext").addEventListener("click",function(){qi=(qi+1)%qs.length;draw();});draw();
+    document.getElementById("jpFinish").addEventListener("click",function(){var d=getDone(),m=findModule(mid);d[mid+"::"+m.topics[idx]]=true;save("sdetDoneV2",d);updateSidebar();document.getElementById("jpFinish").textContent="✓ Topic completed";});
+  }
+
   function javaDataTypesTabs() {
     return `
       <div class="java-lesson-head">
@@ -424,6 +493,9 @@ Assert.assertEquals(actualTitle, expectedTitle);</code></pre><p>String stores th
     if (mid === "selenium" && idx === 0) {
       toc = '<div class="card toc"><h3>Selenium WebDriver</h3><p class="muted">Topic 1 of 13</p><strong>Selenium fundamentals</strong><p class="muted">Learn the architecture, setup and real automation flow.</p></div>';
       body = seleniumFundamentalsTabs();
+    } else if (mid === "java" && idx === 0) {
+      toc = '<div class="card toc"><h3>Core Java Programming</h3><p class="muted">Topic 1 of 17</p><strong>Java platform: JDK, JRE &amp; JVM</strong><p class="muted">Use the five tabs to learn, practise and revise.</p></div>';
+      body = javaPlatformTabs();
     } else if (mid === "java" && idx === 1) {
       toc = '<div class="card toc"><h3>Java Fundamentals</h3><p class="muted">Topic 2 of 17</p><strong>Data Types, Variables and Operators</strong><p class="muted">Use the five tabs to learn, practise and revise.</p></div>';
       body = javaDataTypesTabs();
@@ -457,6 +529,7 @@ Assert.assertEquals(actualTitle, expectedTitle);</code></pre><p>String stores th
       '<nav class="prev-next">' + prev + next + "</nav></article></div>";
 
     if (mid === "selenium" && idx === 0) bindSeleniumFundamentals(mid, idx);
+    if (mid === "java" && idx === 0) bindJavaPlatformTabs(mid, idx);
     if (mid === "java" && idx === 1) bindJavaDataTabs(mid, idx);
     document.getElementById("markDoneBtn").addEventListener("click", function () {
       var d = getDone(), key = mid + "::" + topic;
