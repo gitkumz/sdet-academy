@@ -258,7 +258,7 @@ public void verifySearchResults(String term) {
 <script>
 const modules=[
  {id:'java',icon:'☕',name:'Java Programming',desc:'OOP, Strings, Collections, Exceptions, Streams and coding patterns.',topics:['OOP concepts','Strings','Collections Framework','Exception handling','Java 8 Streams','Coding problems']},
- {id:'selenium',icon:'🌐',name:'Selenium WebDriver',desc:'Locators, waits, browser controls, POM and robust UI automation.',topics:['Selenium fundamentals','Locators: XPath & CSS','Waits and synchronization','Web elements and dropdowns','Windows, frames and alerts','POM and PageFactory','Grid and advanced scenarios']},
+ {id:'selenium',icon:'🌐',name:'Selenium WebDriver',desc:'Locators, waits, browser controls, POM and robust UI automation.',topics:['Selenium fundamentals','CSS Selectors','XPath','WebDriver methods','WebElement methods','Waits and synchronization','Dropdown handling','Alerts and frames','Windows and tabs','Actions class','JavaScriptExecutor','POM and PageFactory','Selenium Grid']},
  {id:'testng',icon:'🧪',name:'TestNG',desc:'Lifecycle, XML, attributes, DataProvider, parallel runs, listeners and reports.',topics:['Lifecycle & Annotations','testng.xml: Suite, Test & Class','@Test Attributes','Assertions: Hard vs Soft','Grouping','Parameters & DataProvider','Parallel Execution','Listeners','Retry Mechanism','Reporting','Factory & Maven Surefire','Mock Interview']},
  {id:'api',icon:'🔌',name:'API Testing',desc:'HTTP fundamentals, REST concepts, validation and Rest Assured.',topics:['HTTP and REST fundamentals','Methods, status codes and headers','Request and response validation','Authentication','Rest Assured basics','Serialization and deserialization']},
  {id:'sql',icon:'🗄️',name:'SQL & Database',desc:'Queries, joins, grouping, subqueries and database validation.',topics:['SELECT and filtering','Joins','GROUP BY and aggregate functions','Subqueries','Constraints and indexes','JDBC database validation']},
@@ -441,9 +441,114 @@ System.out.println("Matching buttons: " + buttons.size());</pre>
 <div class="actions"><button class="primary" onclick="markDone('selenium','Locators: XPath & CSS')">✓ Mark CSS selector topic completed</button><button class="secondary" onclick="showPage('learn')">Back to learning paths</button></div>
 `;
 
+
+const seleniumTopicData = {
+ "Selenium fundamentals": {
+  def:"Selenium WebDriver is a browser automation API that controls a real browser through browser-specific driver implementations. It is commonly used to automate web UI workflows.",
+  why:"Use it to validate user journeys, forms, navigation and browser behaviour across supported browsers. It is not intended for desktop application automation or CAPTCHA bypass.",
+  sections:[["Core components","WebDriver is the client API; browser drivers implement the WebDriver protocol; the browser performs the actions. Selenium Manager can help manage driver binaries in modern Selenium versions."],["Basic workflow","Create a driver, open a URL, locate elements, interact, assert expected results and always close the session."],["Good practices","Use stable locators, explicit waits, isolated tests, Page Objects where useful, and reliable cleanup. Keep test data and credentials outside source control."]],
+  code:'WebDriver driver = new ChromeDriver();\ntry {\n    driver.get("https://example.com");\n    System.out.println(driver.getTitle());\n} finally {\n    driver.quit();\n}',
+  qa:["What is Selenium WebDriver? — A browser automation API that drives browser interactions.","WebDriver vs WebElement? — WebDriver controls the browser session; WebElement represents a DOM element.","close() vs quit()? — close() closes the current window; quit() ends the whole WebDriver session."]
+ },
+ "XPath": {
+  def:"XPath is a query language used to navigate an XML/HTML DOM and locate elements using paths, attributes, text and relationships.",
+  why:"Use XPath when a locator needs visible-text matching, parent/ancestor navigation, sibling relationships or more complex conditions.",
+  sections:[["Absolute and relative XPath","Absolute XPath starts at the document root and is brittle. Relative XPath starts with // and is generally preferred."],["Attribute and text","Examples: //input[@id='email'], //button[text()='Login'], and //button[contains(normalize-space(.),'Sign in')]."],["Axes and relationships","Use parent::, ancestor::, child::, following-sibling:: and preceding-sibling:: when DOM relationships are needed."],["Indexing and grouping","(//div[@class='item'])[2] selects the second matching div. Use parentheses carefully when applying an index to a full result set."],["Dynamic XPath","Use contains(), starts-with(), normalize-space() and multiple predicates. Prefer stable attributes over generated IDs."]],
+  code:'By email = By.xpath("//input[@name=\'email\']");\nBy login = By.xpath("//button[normalize-space(.)=\'Login\']");\nBy price = By.xpath("//div[contains(@class,\'price\')]");\nBy labelInput = By.xpath("//label[normalize-space(.)=\'Email\']/following-sibling::input");',
+  qa:["CSS vs XPath? — CSS is concise for attributes and relationships; XPath supports text functions and parent/ancestor navigation.","What does .// mean? — Search descendants relative to the current context element.","text() vs .? — text() selects direct text-node children; . represents the element's string value, including descendant text."]
+ },
+ "WebDriver methods": {
+  def:"WebDriver methods operate on the browser session, browser window, navigation and browser-level state.",
+  why:"They let tests navigate, inspect the page, manage windows, control browser state and finish sessions.",
+  sections:[["Navigation","get(url) opens a URL; navigate().to(url), back(), forward() and refresh() control browser navigation."],["Browser information","getTitle(), getCurrentUrl() and getPageSource() return browser/page information."],["Window management","manage().window().maximize(), setSize() and getSize() manage window dimensions. manage().timeouts() configures timeouts."],["Session lifecycle","close() closes the current window. quit() closes all windows and ends the session. Do not reuse a driver after quit()."]],
+  code:'driver.get("https://example.com");\nString title = driver.getTitle();\nString url = driver.getCurrentUrl();\ndriver.navigate().refresh();\ndriver.manage().window().maximize();\n// End the complete session when the test is finished\ndriver.quit();',
+  qa:["get() vs navigate().to()? — Both navigate to a URL; navigate() also exposes back, forward and refresh.","close() vs quit()? — close closes the current window; quit terminates the session and all associated windows.","Can you use driver after quit()? — No. The session has ended; create a new driver."]
+ },
+ "WebElement methods": {
+  def:"WebElement represents a particular DOM element found on the current page and provides methods to inspect and interact with it.",
+  why:"Use it to type, click, read text, inspect attributes and verify element state.",
+  sections:[["Interaction","click() clicks; sendKeys() types or sends keys; clear() clears editable text fields."],["Read and inspect","getText() reads visible text; getAttribute(name) reads an attribute; getCssValue(name) reads a computed CSS property."],["State checks","isDisplayed(), isEnabled() and isSelected() return boolean state information."],["Element lookup","findElement() returns the first match; findElements() returns all matches and returns an empty list when none match."]],
+  code:'WebElement email = driver.findElement(By.id("email"));\nemail.clear();\nemail.sendKeys("qa@example.com");\nSystem.out.println(email.getAttribute("value"));\nSystem.out.println("Displayed: " + email.isDisplayed());\nSystem.out.println("Enabled: " + email.isEnabled());',
+  qa:["getText() vs getAttribute()? — getText reads visible text; getAttribute reads an element attribute/property value.","findElement vs findElements? — One WebElement or a List<WebElement>; missing singular lookup throws, plural lookup returns an empty list.","isSelected() applies to which controls? — Commonly checkboxes, radio buttons and options."]
+ },
+ "Waits and synchronization": {
+  def:"Waits synchronize automation with asynchronous page behaviour so an action is performed only when the required condition is met.",
+  why:"They reduce timing-related failures caused by network delays, rendering, animations and dynamic DOM updates.",
+  sections:[["Implicit wait","A session-level timeout applied when locating elements. Configure once; avoid relying on it as the only synchronization strategy."],["Explicit wait","WebDriverWait waits for a specific condition such as visibility, clickability or presence."],["Fluent wait","Allows custom timeout, polling interval and ignored exception configuration."],["Best practice","Prefer condition-based explicit waits for the specific element or state. Avoid Thread.sleep() as a general solution and avoid mixing implicit and explicit waits unpredictably."]],
+  code:'WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\nWebElement login = wait.until(\n    ExpectedConditions.elementToBeClickable(By.id("login")));\nlogin.click();\n\nwait.until(ExpectedConditions.visibilityOfElementLocated(\n    By.id("welcomeMessage")));',
+  qa:["Implicit vs explicit wait? — Global element-location timeout vs wait for a specific condition.","presence vs visibility? — Presence means in DOM; visibility means present and displayed.","What is fluent wait? — Explicit wait with configurable polling and ignored exceptions."]
+ },
+ "Dropdown handling": {
+  def:"Selenium's Select class is designed for native HTML select elements. Custom dropdowns are ordinary web elements and must be handled through clicks and options.",
+  why:"Correctly select values and verify the selected option without assuming every dropdown is a select tag.",
+  sections:[["Native select","Create Select using the WebElement for the select tag. Use selectByVisibleText(), selectByValue() or selectByIndex()."],["Read selected option","getFirstSelectedOption() returns the selected option. getAllSelectedOptions() supports multi-select lists."],["Multi-select","isMultiple() checks whether multiple values can be selected. deselect methods are available for multi-select controls."],["Custom dropdown","Click the dropdown, wait for the option list, then locate and click the desired option. Do not use Select on a div-based custom control."]],
+  code:'WebElement element = driver.findElement(By.id("country"));\nSelect country = new Select(element);\ncountry.selectByVisibleText("India");\nString selected = country.getFirstSelectedOption().getText();\nSystem.out.println(selected);\n\n// For a custom dropdown, click its trigger and then click\n// the required visible option using a normal locator.',
+  qa:["Can Select handle a div dropdown? — No, it supports native select elements only.","selectByVisibleText vs selectByValue? — Match the option's visible label vs its value attribute.","How do you handle a custom dropdown? — Interact with its trigger and option elements as normal WebElements."]
+ },
+ "Alerts and frames": {
+  def:"JavaScript alerts are browser dialogs controlled through Alert. Frames and iframes contain a separate browsing context that Selenium must switch into.",
+  why:"Switching context is required before interacting with alert dialogs or elements inside a frame.",
+  sections:[["Alerts","Use driver.switchTo().alert() and accept(), dismiss(), getText() or sendKeys() for prompt dialogs."],["Frames","Switch using a frame index, name/id or WebElement. Locate frame elements from the parent document before switching."],["Return to page","defaultContent() returns to the main document; parentFrame() moves one level up."],["Wait for context","Use ExpectedConditions.alertIsPresent() or frameToBeAvailableAndSwitchToIt() when the context may appear asynchronously."]],
+  code:'WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\nAlert alert = wait.until(ExpectedConditions.alertIsPresent());\nSystem.out.println(alert.getText());\nalert.accept();\n\nWebElement frame = driver.findElement(By.id("paymentFrame"));\ndriver.switchTo().frame(frame);\ndriver.findElement(By.id("cardNumber")).sendKeys("test-value");\ndriver.switchTo().defaultContent();',
+  qa:["accept vs dismiss? — Accept confirms; dismiss cancels the alert.","How do you switch to iframe? — By index, name/id or frame WebElement.","How do you return to the main page? — switchTo().defaultContent()."]
+ },
+ "Windows and tabs": {
+  def:"Each browser window or tab has a window handle. Selenium switches between them using those handles.",
+  why:"A test may open a new tab/window, and element operations must run in the intended browsing context.",
+  sections:[["Current handle","getWindowHandle() returns the current window's unique handle."],["All handles","getWindowHandles() returns a Set<String> of handles for all open windows."],["Switching","Iterate handles and switchTo().window(handle). Do not assume handle order."],["Safe cleanup","After validation, close the child if appropriate and switch back to a handle that is still open. Use a wait for the expected number of windows."]],
+  code:'String parent = driver.getWindowHandle();\nwait.until(ExpectedConditions.numberOfWindowsToBe(2));\nfor (String handle : driver.getWindowHandles()) {\n    if (!handle.equals(parent)) {\n        driver.switchTo().window(handle);\n        System.out.println(driver.getTitle());\n        break;\n    }\n}\ndriver.close();\ndriver.switchTo().window(parent);',
+  qa:["getWindowHandle vs getWindowHandles? — Current handle vs all open handles.","Why use Set? — Handles are unique and their order is not guaranteed.","How do you switch to a new tab? — Wait for the new handle, identify it and switch to it."]
+ },
+ "Actions class": {
+  def:"The Actions class provides advanced user interaction sequences such as hover, context click, double click, drag and drop, and keyboard actions.",
+  why:"Use it when a normal WebElement click or sendKeys does not represent the required user gesture.",
+  sections:[["Create an Actions object","Actions actions = new Actions(driver)."],["Mouse actions","moveToElement(), click(), doubleClick(), contextClick() and dragAndDrop()."],["Keyboard actions","keyDown(), keyUp() and sendKeys() can build keyboard sequences."],["Perform","Call perform() to execute a built action sequence. Use stable targets and waits before interaction."]],
+  code:'Actions actions = new Actions(driver);\nWebElement menu = driver.findElement(By.id("menu"));\nactions.moveToElement(menu).perform();\nWebElement item = driver.findElement(By.id("submenuItem"));\nwait.until(ExpectedConditions.elementToBeClickable(item));\nactions.moveToElement(item).click().perform();',
+  qa:["What is Actions class? — Builder API for advanced mouse and keyboard interactions.","click() vs click(WebElement)? — Click at current pointer position vs click a specified element after moving to it as needed.","Why perform()? — It executes the built action sequence."]
+ },
+ "JavaScriptExecutor": {
+  def:"JavascriptExecutor is a Selenium interface that runs JavaScript in the context of the currently selected browser frame or window.",
+  why:"It can help inspect page state or perform a supported browser-side operation when standard WebDriver APIs are insufficient. Prefer normal WebDriver interactions first.",
+  sections:[["Casting","JavascriptExecutor js = (JavascriptExecutor) driver."],["executeScript","Runs JavaScript synchronously and can return a value."],["executeAsyncScript","Runs asynchronous JavaScript and completes through the provided callback."],["Use carefully","JavaScript clicks can bypass normal user interaction checks and may hide real usability problems. Use them only when justified, not as a default workaround."]],
+  code:'JavascriptExecutor js = (JavascriptExecutor) driver;\njs.executeScript("arguments[0].scrollIntoView(true);", element);\nObject title = js.executeScript("return document.title;");\nSystem.out.println(title);',
+  qa:["What is JavascriptExecutor? — Selenium interface for executing JavaScript in the browser context.","executeScript vs executeAsyncScript? — Synchronous script result vs asynchronous script completed by callback.","Should JS click replace WebElement.click()? — No; use normal WebDriver interaction unless there is a justified technical need."]
+ },
+ "POM and PageFactory": {
+  def:"Page Object Model is a design pattern that models each page or component as a class containing locators and page-specific actions. PageFactory is an optional Selenium support mechanism that initializes annotated elements.",
+  why:"It separates test intent from page implementation, improves reuse and reduces duplicated locator logic.",
+  sections:[["Page Object responsibilities","Keep locators and page actions in page classes; keep test assertions and scenario intent in test classes where practical."],["PageFactory","@FindBy declares element locators; PageFactory.initElements(driver, this) initializes the fields."],["Trade-offs","PageFactory is optional. Explicit By locators with findElement inside methods can make dynamic-element handling clearer."],["Design tips","Avoid huge page classes, avoid putting all assertions in page objects, and expose meaningful business actions."]],
+  code:'public class LoginPage {\n    private WebDriver driver;\n    private By username = By.id("username");\n    private By password = By.id("password");\n    private By login = By.id("login");\n\n    public LoginPage(WebDriver driver) { this.driver = driver; }\n    public void loginAs(String user, String pass) {\n        driver.findElement(username).sendKeys(user);\n        driver.findElement(password).sendKeys(pass);\n        driver.findElement(login).click();\n    }\n}',
+  qa:["What is POM? — A pattern that models pages/components as classes with locators and actions.","POM vs PageFactory? — POM is a design pattern; PageFactory is an optional element initialization mechanism.","Where should assertions go? — Usually in tests or assertion/helper layers, while page objects expose page state and actions."]
+ },
+ "Selenium Grid": {
+  def:"Selenium Grid routes WebDriver commands to remote browser instances, enabling tests to run on different machines, browsers and platforms.",
+  why:"It supports parallel execution and cross-browser coverage when local execution is not sufficient.",
+  sections:[["Grid components","A Grid deployment can include a Router, Distributor, Session Map, New Session Queue, Nodes and Event Bus."],["RemoteWebDriver","Tests connect to the Grid endpoint and provide browser capabilities/options."],["Parallel execution","Coordinate TestNG parallel settings, available Grid slots, test isolation and thread-safe driver management."],["Operational concerns","Use compatible browser/node images, collect logs and screenshots, and size parallelism according to available capacity."]],
+  code:'ChromeOptions options = new ChromeOptions();\nWebDriver driver = new RemoteWebDriver(\n    URI.create("http://localhost:4444").toURL(), options);\ntry {\n    driver.get("https://example.com");\n} finally {\n    driver.quit();\n}',
+  qa:["Why Selenium Grid? — Remote and parallel browser execution across environments.","WebDriver vs RemoteWebDriver? — RemoteWebDriver sends commands to a remote WebDriver server/Grid.","What must be considered for parallel runs? — Thread-safe drivers, isolated data, capacity and reliable cleanup."]
+ }
+};
+function openSeleniumTopic(topic){
+ if(topic==='CSS Selectors'){openCssLesson();return}
+ const d=seleniumTopicData[topic];
+ if(!d){openSeleniumPath();return}
+ const safe=topic.replace(/'/g,"\\'");
+ const sections=d.sections.map((x,i)=>`<h2>${i+1}. ${x[0]}</h2><p>${x[1]}</p>`).join('');
+ const qas=d.qa.map((x,i)=>`<li>${x}</li>`).join('');
+ document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">SELENIUM WEBDRIVER · PRACTICAL LESSON</div><h1>${topic}</h1><p class="muted">Concepts, framework usage, Java examples and interview revision.</p><div class="callout"><b>Interview-ready definition:</b> ${d.def}</div><h2>1. What and why?</h2><p>${d.why}</p>${sections}<h2>Code example</h2><pre>${d.code.replace(/</g,'&lt;')}</pre><div class="callout success"><b>Interview questions</b><ol>${qas}</ol></div><div class="actions"><button class="primary" onclick="markDone('selenium','${safe}')">✓ Mark topic completed</button><button class="secondary" onclick="openSeleniumPath()">Back to Selenium topics</button></div>`;
+ document.getElementById('tocLinks').innerHTML='<button class="active">Lesson contents</button>';
+ showPage('lessonPage');
+}
+function openSeleniumPath(){
+ const m=modules.find(x=>x.id==='selenium'),d=getDone();
+ document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">LEARNING PATH · 13 TOPICS</div><h1>🌐 Selenium WebDriver</h1><p class="muted">A structured course from browser fundamentals to advanced framework-ready interactions.</p><div class="callout">Open each lesson, study the concept and Java example, then mark it completed. Your progress is saved in this browser.</div><div class="modules">${m.topics.map((t,i)=>`<div class="module"><div class="modtop"><div class="modicon">${i===0?'🌐':i===1?'🎯':i===2?'🔎':i===5?'⏱️':i===6?'⬇️':i===7?'🪟':i===8?'🗂️':i===9?'🖱️':i===10?'⚡':'📘'}</div><span class="tag">${d['selenium:'+t]?'COMPLETED':'TOPIC '+String(i+1).padStart(2,'0')}</span></div><h3>${t}</h3><p>${d['selenium:'+t]?'You have marked this topic complete.':'Study the explanation, practical Java code and interview checks.'}</p><div class="modbottom"><span>${d['selenium:'+t]?'✓ Done':'Lesson'}</span><button class="openbtn" onclick="openSeleniumTopic('${t.replace(/'/g,"\\'")}')">Open lesson →</button></div></div>`).join('')}</div>`;
+ document.getElementById('tocLinks').innerHTML='<button class="active">Selenium topics</button>';
+ showPage('lessonPage');
+}
+
 function openModule(id){
  if(id==='testng'){openLesson(id);return}
- if(id==='selenium'){openCssLesson();return}
+ if(id==='selenium'){openSeleniumPath();return}
  let m=modules.find(x=>x.id===id);let d=getDone();
  document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">LEARNING PATH</div><h1>${m.icon} ${m.name}</h1><p class="muted">${m.desc}</p><div class="callout">This path is included in your study roadmap. The topic checklist below helps you track your progress. Detailed lesson content is being added progressively.</div><h2>Topics</h2>${m.topics.map(t=>`<div class="question"><b>${t}</b><p>${d[id+':'+t]?'✓ Completed':'Not completed yet'}</p><div class="actions"><button class="secondary" onclick="markDone('${id}',${JSON.stringify(t).replace(/'/g,"&#39;")})">Mark completed</button></div></div>`).join('')}`;
  document.getElementById('tocLinks').innerHTML='<button class="active">Topics</button>';showPage('lessonPage')
