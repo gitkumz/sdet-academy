@@ -18,6 +18,24 @@
 select.search{background:#fff;color:var(--ink)}textarea{font:inherit}.dailyrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.dailyrow input{margin-top:5px;accent-color:#2459d3}.dailyrow small{display:block;color:var(--muted);margin-top:2px}.mockanswer{background:#f4f7fc;border-radius:10px;padding:14px;margin:12px 0}.ratingrow{display:flex;gap:8px;flex-wrap:wrap}.ratingrow button{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 12px}.ratingrow button:hover{border-color:#2459d3;color:#2459d3}
 @media(max-width:1050px){.modules{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.main{padding:22px;margin-left:230px}.sidebar{width:230px}}
 @media(max-width:760px){.sidebar{position:static;width:auto;height:auto;padding:12px}.brand{padding:0 7px 10px}.nav{display:flex;overflow:auto;gap:5px}.navlabel,.sidebottom{display:none}.nav button{white-space:nowrap;width:auto;padding:8px 10px}.main{margin:0;padding:16px}.topbar{margin-bottom:15px}.hero{padding:23px}.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:1fr}.two,.lesson-layout{grid-template-columns:1fr}.toc{position:static;display:flex;overflow:auto;gap:4px}.toc button{white-space:nowrap;width:auto}.lesson{padding:19px}}
+/* Dashboard visual system aligned to the SDET Academy concept */
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start;margin-top:20px}
+.dashboard-primary{min-width:0}.dashboard-primary .stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.dashboard-primary .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard-rail{display:grid;gap:14px;position:sticky;top:18px}
+.rail-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.rail-heading h3{margin:0}
+.ring{width:142px;height:142px;border-radius:50%;margin:20px auto 14px;background:conic-gradient(#2459d3 var(--progress,0%),#e9eef7 0);display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:12px;background:#fff;border-radius:50%}
+.ring>div{position:relative;display:grid;text-align:center}.ring strong{font-size:27px;color:var(--ink)}.ring small{font-size:11px;color:var(--muted)}
+.rail-note{font-size:12px;text-align:center;margin:8px 0 14px}.full-btn{width:100%;margin-top:10px}
+.plan-item{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.plan-time{flex:0 0 58px;color:#2459d3;font-size:11px;font-weight:800;background:#edf3ff;padding:5px 7px;border-radius:7px;text-align:center}
+.plan-item b{display:block;font-size:12px}.plan-item small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.tip-card{background:#f0f6ff;border-color:#dce8ff}.tip-card p{font-size:12px;color:#53627a;margin:6px 0 0}
+.continue-card{margin-bottom:2px}
+@media(max-width:1180px){.dashboard-grid{grid-template-columns:minmax(0,1fr) 260px}.dashboard-primary .modules{grid-template-columns:1fr}}
+@media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.dashboard-rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-rail .tip-card{grid-column:1/-1}}
+@media(max-width:760px){.dashboard-rail{grid-template-columns:1fr}.dashboard-primary .stats{grid-template-columns:1fr}.dashboard-primary .modules{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -45,16 +63,24 @@ select.search{background:#fff;color:var(--ink)}textarea{font:inherit}.dailyrow{d
 
  <section class="page active" id="dashboard">
   <div class="hero"><div class="eyebrow">YOUR PRACTICAL SDET LEARNING SPACE</div><h1>Learn it. Build it. <span style="color:#54d2ed">Explain it.</span></h1><p>A structured path from Java fundamentals to production-style automation frameworks, with interview questions, hands-on exercises and mock tests.</p><div class="herofoot"><span>✦ Concept-first lessons</span><span>⌘ Practical code</span><span>✓ Interview practice</span></div></div>
-  <div class="stats">
-   <div class="stat"><div class="statlabel">Learning modules</div><div class="statvalue">6</div><div class="statnote">Core SDET skill areas</div></div>
-   <div class="stat"><div class="statlabel">Topics completed</div><div class="statvalue" id="doneCount">0</div><div class="statnote">Your completed lessons</div></div>
-   <div class="stat"><div class="statlabel">Practice questions</div><div class="statvalue">30+</div><div class="statnote">Quiz and interview prompts</div></div>
-   <div class="stat"><div class="statlabel">Overall progress</div><div class="statvalue" id="percent">0%</div><div class="progress"><i id="overallBar"></i></div></div>
+  <div class="dashboard-grid">
+   <div class="dashboard-primary">
+    <div class="stats">
+     <div class="stat"><div class="statlabel">Learning paths</div><div class="statvalue">11</div><div class="statnote">Complete SDET curriculum</div></div>
+     <div class="stat"><div class="statlabel">Topics completed</div><div class="statvalue" id="doneCount">0</div><div class="statnote">Your completed lessons</div></div>
+     <div class="stat"><div class="statlabel">Practice questions</div><div class="statvalue">100+</div><div class="statnote">Coding and interview practice</div></div>
+    </div>
+    <div class="sectionhead"><div><h2>Continue learning</h2><p>Pick up where your interview preparation left off.</p></div><button class="linkbtn" onclick="showPage('learn')">View all paths →</button></div>
+    <div class="card continue-card"><div class="continue"><div class="modicon">🧪</div><div><b>TestNG · Lifecycle & Annotations</b><p>Execution order, setup and teardown, annotation examples and interview checks.</p></div><button class="primary" onclick="openLesson('testng')">Continue lesson</button></div></div>
+    <div class="sectionhead"><div><h2>Your learning paths</h2><p>Follow the sequence and mark each topic when you are confident.</p></div></div>
+    <div class="modules" id="dashModules"></div>
+   </div>
+   <aside class="dashboard-rail">
+    <div class="card progress-card"><div class="rail-heading"><h3>Progress overview</h3><span class="tag">LIVE</span></div><div class="ring" id="progressRing"><div><strong id="percent">0%</strong><small>completed</small></div></div><div class="progress"><i id="overallBar"></i></div><p class="muted rail-note"><span id="railDone">0</span> lessons completed across 11 learning paths.</p><button class="secondary full-btn" onclick="showPage('progress')">View my progress</button></div>
+    <div class="card daily-card"><div class="rail-heading"><h3>Today's learning plan</h3><span class="pill">90 min</span></div><div class="plan-item"><span class="plan-time">20 min</span><div><b>Learn a concept</b><small>Understand one topic clearly.</small></div></div><div class="plan-item"><span class="plan-time">35 min</span><div><b>Hands-on practice</b><small>Write code and test an example.</small></div></div><div class="plan-item"><span class="plan-time">20 min</span><div><b>Interview questions</b><small>Explain answers aloud.</small></div></div><div class="plan-item"><span class="plan-time">15 min</span><div><b>Quick revision</b><small>Review notes and weak areas.</small></div></div><button class="primary full-btn" onclick="showPage('daily')">Open daily plan</button></div>
+    <div class="card tip-card"><b>Interview tip</b><p>For every concept, explain what it is, why it is used, and where you used it in an automation framework.</p></div>
+   </aside>
   </div>
-  <div class="sectionhead"><div><h2>Continue learning</h2><p>Start with your current focus: TestNG after Selenium.</p></div><button class="linkbtn" onclick="showPage('learn')">View all paths →</button></div>
-  <div class="card"><div class="continue"><div class="modicon">🧪</div><div><b>TestNG · Topic 1: Lifecycle & Annotations</b><p>Execution order, setup and teardown, annotation examples and interview checks.</p></div><button class="primary" onclick="openLesson('testng')">Continue lesson</button></div></div>
-  <div class="sectionhead"><div><h2>Your learning paths</h2><p>Follow the sequence and mark each topic when you are confident.</p></div></div>
-  <div class="modules" id="dashModules"></div>
  </section>
 
  <section class="page" id="learn">
