@@ -899,7 +899,6 @@ window.SDET_DATA = {
    "oneline": "I tag tests with groups like smoke and regression and select them through suite XMLs, so CI runs smoke on every commit and full regression nightly."
   },
   "java::Java platform: JDK, JRE & JVM": {
-{
         "what": "Java is a high-level, class-based programming language. We write source code in a .java file, compile it into bytecode stored in a .class file, and run that bytecode on the Java Virtual Machine (JVM). JDK, JRE and JVM are related, but they are not the same thing.",
         "why": "As an SDET, you use Java to write Selenium tests, TestNG tests, API automation, reusable framework utilities and database checks. Understanding the JDK, JRE and JVM helps you set up Eclipse and Maven, understand compilation, and troubleshoot Java version problems on your laptop or in CI.",
         "how": [
