@@ -394,7 +394,7 @@ const quiz=[
 let currentLesson='testng',answers={},submitted=false;
 function getDone(){try{return JSON.parse(localStorage.getItem('sdetDone')||'{}')}catch(e){return {}}}
 function saveDone(d){localStorage.setItem('sdetDone',JSON.stringify(d));updateStats()}
-function updateStats(){let d=getDone(),n=Object.values(d).filter(Boolean).length,total=modules.reduce((s,m)=>s+m.topics.length,0);document.getElementById('doneCount').textContent=n;document.getElementById('percent').textContent=Math.round(n/total*100)+'%';document.getElementById('overallBar').style.width=(n/total*100)+'%';}
+function updateStats(){let d=getDone(),n=Object.values(d).filter(Boolean).length,total=modules.reduce((s,m)=>s+m.topics.length,0),pct=Math.round(n/total*100);document.getElementById('doneCount').textContent=n;document.getElementById('percent').textContent=pct+'%';document.getElementById('overallBar').style.width=pct+'%';const ring=document.getElementById('progressRing');if(ring)ring.style.setProperty('--progress',pct+'%');const rail=document.getElementById('railDone');if(rail)rail.textContent=n;}
 function markDone(mid,topic){let d=getDone();d[mid+':'+topic]=true;saveDone(d);alert('Topic marked as completed. Your progress has been saved in this browser.');renderModules();renderProgress();}
 
 function captureViewState(){
