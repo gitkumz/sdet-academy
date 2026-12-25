@@ -899,92 +899,111 @@ window.SDET_DATA = {
    "oneline": "I tag tests with groups like smoke and regression and select them through suite XMLs, so CI runs smoke on every commit and full regression nightly."
   },
   "java::Java platform: JDK, JRE & JVM": {
-    "what": "Java is a high-level, class-based programming language used to build applications and automation frameworks. Java source (.java) is compiled into bytecode (.class), which runs on the Java Virtual Machine (JVM).",
-    "why": "SDET engineers use Java to write Selenium and TestNG tests, reusable framework components, API checks, database validation and CI automation. Knowing JDK, JRE and JVM helps troubleshoot setup, compilation and runtime issues.",
-    "how": [
-      "Write source code in a .java file.",
-      "The Java compiler javac (included in the JDK) checks the source and produces platform-independent bytecode in .class files.",
-      "The JVM loads and verifies bytecode, then executes it. It may use Just-In-Time (JIT) compilation to turn frequently executed bytecode into native machine instructions.",
-      "The JRE conceptually contains the JVM and runtime libraries needed to run Java applications. Modern Java distributions commonly package runtime components with the JDK rather than requiring a separate JRE installation.",
-      "The JDK is the development kit: it includes javac, java and other development tools plus runtime components.",
-      "At runtime, the JVM handles class loading, bytecode verification, execution and memory management."
-    ],
-    "syntax": "JDK = development kit (compiler + tools + runtime). JRE = runtime environment (JVM + runtime libraries). JVM = virtual machine that executes bytecode. Compile: javac Hello.java. Run: java Hello. Check versions: java -version and javac -version. JAVA_HOME should point to the intended JDK.",
-    "code": "public class HelloSdet {\n    public static void main(String[] args) {\n        // Compile this source into HelloSdet.class bytecode.\n        System.out.println(\"Hello, SDET Academy!\");\n    }\n}\n\n// Compile: javac HelloSdet.java\n// Run:     java HelloSdet\n// Check:   java -version\n// Compiler: javac -version",
-    "framework": "In a Selenium + TestNG project, the JDK compiles test and framework classes. Maven uses the configured Java version and compiler plugin to build the project; the JVM runs TestNG and Selenium tests. CI should use a compatible, explicitly configured JDK so local and pipeline builds behave consistently.",
-    "flow": [
-      "Write Java test code in Eclipse or another IDE.",
-      "The JDK compiler (javac or Maven compiler plugin) converts source files into bytecode.",
-      "Maven resolves Selenium and TestNG dependencies and builds the project.",
-      "TestNG tests execute on the JVM; Selenium Java bindings communicate with the browser driver.",
-      "The JVM manages runtime execution and memory; test reports and logs capture results."
-    ],
-    "mistakes": [
-      "Treating JDK, JRE and JVM as interchangeable; they have different responsibilities.",
-      "Installing only a runtime when javac is required to compile source code.",
-      "JAVA_HOME pointing to an unexpected or old JDK.",
-      "Checking java -version but not javac -version; the commands may resolve to different installations.",
-      "Assuming bytecode is directly executed by the operating system; a compatible JVM executes it."
-    ],
-    "qa": {
-      "basic": [
-        [
-          "What is Java?",
-          "A high-level, class-based language. Java source is compiled into bytecode that runs on a JVM."
+{
+        "what": "Java is a high-level, class-based programming language. We write source code in a .java file, compile it into bytecode stored in a .class file, and run that bytecode on the Java Virtual Machine (JVM). JDK, JRE and JVM are related, but they are not the same thing.",
+        "why": "As an SDET, you use Java to write Selenium tests, TestNG tests, API automation, reusable framework utilities and database checks. Understanding the JDK, JRE and JVM helps you set up Eclipse and Maven, understand compilation, and troubleshoot Java version problems on your laptop or in CI.",
+        "how": [
+            "1. Write Java source code in a file such as HelloSdet.java.",
+            "2. The JDK provides the Java compiler javac. It checks the source code and creates bytecode in HelloSdet.class.",
+            "3. Bytecode is designed to be portable; it is not Windows-, macOS- or Linux-specific machine code.",
+            "4. The JVM on the target machine loads the class, verifies bytecode and executes it.",
+            "5. The JVM may use a Just-In-Time (JIT) compiler to turn frequently executed bytecode into native machine instructions.",
+            "6. The JVM also manages runtime memory, including objects and garbage collection.",
+            "7. The JRE is the conceptual runtime package: JVM plus the libraries needed to run Java applications. Modern Java distributions commonly provide runtime components as part of the JDK, so a separate JRE download is not always offered."
         ],
-        [
-          "What is the JVM?",
-          "The Java Virtual Machine loads, verifies and executes bytecode and manages runtime memory."
+        "syntax": "JDK = development tools + runtime components. JRE = JVM + runtime libraries (runtime concept). JVM = loads, verifies and executes bytecode. Compile: javac HelloSdet.java. Run: java HelloSdet. Check runtime: java -version. Check compiler: javac -version. JAVA_HOME should point to the JDK installation used by your tools.",
+        "code": "// Save this file as HelloSdet.java\npublic class HelloSdet {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, SDET Academy!\");\n    }\n}\n\n// Compile from the folder containing the file:\n// javac HelloSdet.java\n// This creates HelloSdet.class (bytecode).\n\n// Run the compiled class:\n// java HelloSdet\n// Expected output:\n// Hello, SDET Academy!\n\n// Check installed Java tools:\n// java -version\n// javac -version",
+        "framework": "In a Selenium + TestNG + Maven project, the JDK is used to compile your test classes and framework code. Maven reads the project's configured Java version and invokes the compiler. The JVM then runs TestNG, your Java code and the Selenium client library. In CI, the pipeline must use a compatible JDK; otherwise a project that builds locally may fail because of a Java version mismatch.",
+        "flow": [
+            "Developer writes LoginTest.java in Eclipse.",
+            "JDK compiler (directly or through Maven) compiles .java files into .class bytecode.",
+            "Maven resolves dependencies such as Selenium and TestNG and packages or prepares the test project.",
+            "The JVM starts the TestNG test runner and loads the required classes.",
+            "Test code calls Selenium APIs; the browser driver controls the browser.",
+            "The JVM manages execution and memory while TestNG produces test results and reports."
         ],
-        [
-          "What is bytecode?",
-          "Platform-independent instructions generated by the compiler and stored in .class files."
-        ]
-      ],
-      "intermediate": [
-        [
-          "Differentiate JDK, JRE and JVM.",
-          "JDK provides development tools and runtime components; JRE is the runtime environment with JVM and libraries; JVM executes bytecode."
+        "mistakes": [
+            "Confusing JDK, JRE and JVM. Remember: JDK is for development, JVM executes bytecode, and JRE describes the runtime environment.",
+            "Installing only runtime components and then wondering why javac is unavailable.",
+            "Setting JAVA_HOME to a JRE folder or to an unexpected/old JDK.",
+            "Checking java -version but not javac -version. They can resolve to different installations if PATH is misconfigured.",
+            "Assuming Java bytecode runs directly on the operating system. A compatible JVM is needed.",
+            "Using a different Java version in Eclipse, Maven and CI without checking project compatibility."
         ],
-        [
-          "Why is Java platform independent?",
-          "The compiler generates bytecode rather than OS-specific machine code. A compatible JVM on each platform executes it."
+        "qa": {
+            "basic": [
+                [
+                    "What is Java?",
+                    "Java is a high-level, class-based programming language. Its source code is compiled into bytecode that runs on a JVM."
+                ],
+                [
+                    "What is JVM?",
+                    "JVM stands for Java Virtual Machine. It loads, verifies and executes Java bytecode and manages runtime memory."
+                ],
+                [
+                    "What is bytecode?",
+                    "Bytecode is the intermediate instruction set produced by the Java compiler and stored in .class files."
+                ],
+                [
+                    "What is javac?",
+                    "javac is the Java compiler supplied by the JDK. It converts .java source files into .class bytecode files."
+                ]
+            ],
+            "intermediate": [
+                [
+                    "Differentiate JDK, JRE and JVM.",
+                    "JDK provides development tools and runtime components; JRE is the runtime environment concept containing the JVM and libraries; JVM executes bytecode."
+                ],
+                [
+                    "Why is Java called platform independent?",
+                    "The compiler produces bytecode rather than operating-system-specific machine code. A compatible JVM on each operating system can execute that bytecode."
+                ],
+                [
+                    "What is the difference between java and javac commands?",
+                    "javac compiles source code; java launches the JVM to run a compiled class or application."
+                ],
+                [
+                    "Does the JVM compile Java source code?",
+                    "No. javac compiles source code into bytecode. The JVM loads and executes bytecode; its JIT compiler may compile frequently used bytecode into native instructions at runtime."
+                ]
+            ],
+            "advanced": [
+                [
+                    "Explain what happens when a Java program runs.",
+                    "The JVM starts, loads required classes, verifies bytecode and executes methods. It may use JIT compilation for frequently executed code and manages runtime memory and garbage collection."
+                ],
+                [
+                    "What is JIT compilation?",
+                    "Just-In-Time compilation is a JVM optimisation that compiles frequently executed bytecode into native machine instructions while the application runs."
+                ],
+                [
+                    "How would you troubleshoot a Java version mismatch in a Maven CI pipeline?",
+                    "Check java -version and javac -version, inspect JAVA_HOME and PATH, check Maven compiler configuration or toolchains, verify the CI agent JDK and align the versions with the project's requirements."
+                ],
+                [
+                    "Can the same .class file run on different operating systems?",
+                    "Generally yes, when each operating system has a compatible JVM for the bytecode version and required dependencies."
+                ]
+            ]
+        },
+        "practice": [
+            "Run java -version and javac -version in your terminal. Write down both versions.",
+            "Create HelloSdet.java, compile it with javac and run it with java.",
+            "Locate the generated .class file and identify it as bytecode, not Java source.",
+            "Explain the flow: .java → javac → .class bytecode → JVM → output.",
+            "In your Selenium Maven project, identify which JDK Eclipse and Maven are using."
         ],
-        [
-          "What does javac do?",
-          "It compiles .java source files into .class bytecode files."
-        ]
-      ],
-      "advanced": [
-        [
-          "What happens when a Java program runs?",
-          "The JVM loads classes, verifies bytecode and executes methods; JIT may compile frequently executed code into native instructions. The JVM also manages memory and garbage collection."
+        "revision": [
+            "JDK: development kit; includes tools such as javac.",
+            "JRE: runtime environment concept; JVM plus runtime libraries.",
+            "JVM: loads, verifies and executes bytecode.",
+            ".java is source code; .class contains bytecode.",
+            "javac compiles; java runs.",
+            "Java portability comes from bytecode and a compatible JVM.",
+            "Check both java -version and javac -version when troubleshooting."
         ],
-        [
-          "What is JIT compilation?",
-          "Just-In-Time compilation converts frequently executed bytecode into native machine code at runtime to improve performance."
-        ],
-        [
-          "How do you troubleshoot a Java version mismatch in CI?",
-          "Compare java -version and javac -version, inspect JAVA_HOME and PATH, check Maven compiler/toolchain settings and the CI JDK, then align versions."
-        ]
-      ]
+        "oneline": "The JDK provides development tools, javac compiles Java source into platform-independent bytecode, and the JVM loads and executes that bytecode on the target platform."
     },
-    "practice": [
-      "Run java -version and javac -version and record both outputs.",
-      "Create HelloSdet.java, compile it with javac and run it with java.",
-      "Explain the JDK → compiler → bytecode → JVM path without notes.",
-      "Compare the Java version in your IDE, Maven configuration and CI environment."
-    ],
-    "revision": [
-      "JDK is for development and includes tools such as javac.",
-      "JVM executes bytecode and manages runtime execution.",
-      "JRE is the runtime environment: JVM plus runtime libraries.",
-      "javac Hello.java compiles; java Hello runs.",
-      "Java portability comes from bytecode plus a compatible JVM."
-    ],
-    "oneline": "The JDK provides development tools, javac compiles Java source into bytecode, and the JVM executes that bytecode on the target platform."
-  },
   "java::Data types, variables and operators": {
     "what": "A data type tells Java what kind of value a variable can store. A variable is a named place that holds a value. An operator performs an action such as adding, comparing or combining conditions.",
     "why": "Java is strongly typed. Correct types make code clearer and prevent invalid operations. Variables store test data and actual results; operators calculate totals and validate expected behaviour.",
