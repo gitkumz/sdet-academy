@@ -9,7 +9,49 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div id="app"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/" aria-label="SDET Academy home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text"><strong>SDET ACADEMY</strong><small>INTERVIEW PREPARATION</small></span>
+      </a>
+      <div>
+        <p class="side-note">WORKSPACE</p>
+        <nav class="nav" id="mainNav">
+          <a href="#/" data-route="dashboard">▦ &nbsp; Dashboard</a>
+          <a href="#/paths" data-route="paths">▤ &nbsp; Learning paths</a>
+          <a href="#/coding" data-route="coding">⌘ &nbsp; Coding practice</a>
+          <a href="#/amazon" data-route="amazon">🛒 &nbsp; Amazon project</a>
+          <a href="#/qa" data-route="qa">☷ &nbsp; Interview Q&amp;A</a>
+          <a href="#/quiz" data-route="quiz">✳ &nbsp; Mock tests</a>
+          <a href="#/daily" data-route="daily">▣ &nbsp; Daily plan</a>
+          <a href="#/workspace" data-route="workspace">⌨ &nbsp; Code workspace</a>
+          <a href="#/mock" data-route="mock">◉ &nbsp; Mock interview</a>
+          <a href="#/progress" data-route="progress">▥ &nbsp; My progress</a>
+        </nav>
+      </div>
+      <div class="side-progress">
+        <div class="ring" id="sideRing" style="--p:0"><span id="sidePct">0%</span></div>
+        <div><strong id="sideDone">0 / 0</strong><small>topics completed</small></div>
+      </div>
+      <p class="side-note">Build strong concepts. Practise real scenarios. Explain with confidence.</p>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation">☰</button>
+        <div class="search-wrap">
+          <input id="globalSearch" type="text" placeholder="Search any topic, e.g. CSS selectors, Java streams..." autocomplete="off" aria-label="Search learning topics">
+          <div class="search-results" id="searchResults" hidden></div>
+        </div>
+        <a class="top-cta" href="#/paths">Explore learning paths →</a>
+      </header>
+      <div class="app" id="app" aria-live="polite">
+        <div class="card"><h2>Loading SDET Academy…</h2><p class="muted">Preparing your learning dashboard.</p></div>
+      </div>
+      <footer class="footer">SDET Academy · Personal SDET interview preparation workspace</footer>
+    </main>
+  </div>
   <script src="./data.js"></script>
   <script src="./app.js"></script>
 </body>
