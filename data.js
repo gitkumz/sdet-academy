@@ -998,3 +998,77 @@ window.SDET_DATA = {
   },
   {
    "q": "Select class works on which element?",
+   "o": [
+    "Any HTML element",
+    "A native HTML select element",
+    "A div with role=button",
+    "An input of type text"
+   ],
+   "a": 1,
+   "e": "Selenium Select supports native HTML select elements. Custom dropdowns must be handled with ordinary WebElement interactions."
+  }
+ ],
+ "daily": [
+  "Learn one focused concept and write a short note.",
+  "Practise one Java coding problem.",
+  "Build or improve one Selenium automation scenario.",
+  "Review TestNG, framework or API interview questions.",
+  "Revise mistakes and explain one concept aloud."
+ ],
+ "amazon": {
+  "overview": "Build a maintainable e-commerce UI automation project using Java, Selenium WebDriver, TestNG and Maven. Use an approved demo application or test environment.",
+  "structure": "src/main/java: driver, config, pages and utilities. src/test/java: tests, listeners and data providers. src/test/resources: properties, test data and TestNG XML. Add Maven dependencies and a CI workflow.",
+  "scenarios": [
+   "Search for a product and validate the results heading.",
+   "Validate that search results contain the requested keyword.",
+   "Open a product and verify its title and price.",
+   "Validate product details and available options.",
+   "Add an item to the cart in an approved test environment.",
+   "Verify cart item details and quantity.",
+   "Validate empty search and no-result behaviour.",
+   "Run selected scenarios with multiple DataProvider inputs.",
+   "Capture screenshots and logs when a test fails.",
+   "Run a smoke suite through TestNG XML and Maven."
+  ],
+  "deliverables": [
+   "Page Object Model with reusable page classes.",
+   "DriverFactory and browser configuration.",
+   "Explicit waits and reusable UI utilities.",
+   "TestNG tests, groups and DataProviders.",
+   "Failure screenshots, logs and test reports.",
+   "README with setup and execution instructions."
+  ]
+ },
+ "mock": [
+  {
+   "topic": "Java",
+   "q": "Explain the four pillars of OOP and give an automation framework example for each.",
+   "points": [
+    "Encapsulation: page classes hide locators and expose actions.",
+    "Abstraction: interfaces define common browser or service operations.",
+    "Inheritance: shared setup can be placed in a base test class when appropriate.",
+    "Polymorphism: overridden methods or interface implementations provide different behaviour."
+   ]
+  },
+  {
+   "topic": "Selenium",
+   "q": "How do you handle a StaleElementReferenceException?",
+   "points": [
+    "Explain that the DOM element reference is no longer attached to the current DOM.",
+    "Re-locate the element after the DOM update.",
+    "Use an explicit wait for the required state.",
+    "Avoid caching dynamic WebElement references."
+   ]
+  },
+  {
+   "topic": "TestNG",
+   "q": "How do you run TestNG tests in parallel safely?",
+   "points": [
+    "Configure parallel mode and thread-count in TestNG XML.",
+    "Use ThreadLocal WebDriver so each thread has its own driver.",
+    "Keep test data independent and avoid shared mutable state.",
+    "Quit each thread's driver in teardown."
+   ]
+  }
+ ]
+};
