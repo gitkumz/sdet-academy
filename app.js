@@ -196,6 +196,89 @@
     return html;
   }
 
+
+  function javaDataTypesTabs() {
+    return `
+      <div class="java-lesson-head">
+        <div class="java-breadcrumb">Learning Paths › Core Java Programming › <b>Data Types, Variables and Operators</b></div>
+        <div class="java-title-row"><div><div class="eyebrow">JAVA FUNDAMENTALS · BEGINNER</div><h1>Data Types, Variables and Operators</h1><p>Understand what Java stores, how to name values, and how to work with them.</p></div><span class="java-read-time">◷ 20 min · Beginner</span></div>
+      </div>
+      <div class="java-tabs">
+        <button class="java-tab active" data-java-tab="0">Overview</button><button class="java-tab" data-java-tab="1">Explanation</button><button class="java-tab" data-java-tab="2">Examples</button><button class="java-tab" data-java-tab="3">Interview Q&amp;A</button><button class="java-tab" data-java-tab="4">Practice</button>
+      </div>
+      <section class="java-panel active" data-java-panel="0">
+        <div class="java-grid three">
+          <div class="java-card blue"><h3>🎯 In simple words</h3><p><b>Data type</b> = what kind of value?</p><p><b>Variable</b> = a named box that stores a value.</p><p><b>Operator</b> = an action such as add, compare or combine.</p></div>
+          <div class="java-card gold"><h3>💡 Real-life analogy</h3><div class="analogy"><div><span>📦</span><b>Data type</b><small>Kind of item</small></div><i>→</i><div><span>🏷️</span><b>Variable</b><small>Named box</small></div><i>→</i><div><span>🧮</span><b>Operator</b><small>Action</small></div></div></div>
+          <div class="java-card green"><h3>✅ Learning goals</h3><ul><li>8 primitive types</li><li>Reference types</li><li>Variable scopes</li><li>Operator categories</li><li>Automation use cases</li></ul></div>
+        </div>
+        <div class="java-grid two">
+          <div class="java-card"><h3>Java data types</h3><div class="type-tree"><b>Data Types</b><div class="tree-branches"><div><b>Primitive</b><small>byte · short · int · long<br>float · double · char · boolean</small></div><div><b>Reference</b><small>String · Array · Class<br>Interface · Object</small></div></div></div><p class="java-note">Primitive values are simple values. Reference variables refer to objects.</p></div>
+          <div class="java-card"><h3>Quick example</h3><pre><code>int age = 25;
+String name = "Kumar";
+boolean active = true;
+int nextAge = age + 1;</code></pre><p class="java-note">Read it as: data type → variable name → value.</p></div>
+        </div>
+        <button class="btn" data-java-go="1">Start explanation →</button>
+      </section>
+      <section class="java-panel" data-java-panel="1">
+        <div class="java-grid two">
+          <div class="java-card"><h3>1. Primitive data types</h3><p>Java has eight primitive types for numbers, characters and true/false values.</p><div class="table-wrap"><table><tr><th>Type</th><th>Size</th><th>Example</th></tr><tr><td>byte</td><td>1 byte</td><td>byte b = 10;</td></tr><tr><td>short</td><td>2 bytes</td><td>short s = 100;</td></tr><tr><td>int</td><td>4 bytes</td><td>int age = 25;</td></tr><tr><td>long</td><td>8 bytes</td><td>long id = 123L;</td></tr><tr><td>float</td><td>4 bytes</td><td>float f = 2.5f;</td></tr><tr><td>double</td><td>8 bytes</td><td>double d = 9.99;</td></tr><tr><td>char</td><td>2 bytes</td><td>char c = 'A';</td></tr><tr><td>boolean</td><td>Not fixed by Java spec</td><td>boolean ok = true;</td></tr></table></div></div>
+          <div class="java-card purple"><h3>2. Variables</h3><div class="variable-equation"><span>int</span><b>age</b><em>=</em><strong>25;</strong></div><p><b>Local:</b> inside a method/block; initialize before use.</p><p><b>Instance:</b> belongs to each object.</p><p><b>Static:</b> belongs to the class and is shared.</p><div class="callout warn">Fields get default values. Local variables do not.</div></div>
+        </div>
+        <div class="java-card"><h3>3. Operators — what each group does</h3><div class="table-wrap"><table><tr><th>Type</th><th>Operators</th><th>Meaning</th><th>Example</th></tr><tr><td>Arithmetic</td><td>+ - * / %</td><td>Calculate</td><td>10 % 3 → 1</td></tr><tr><td>Relational</td><td>== != &gt; &lt; &gt;= &lt;=</td><td>Compare</td><td>age &gt;= 18</td></tr><tr><td>Logical</td><td>&amp;&amp; || !</td><td>Combine conditions</td><td>valid &amp;&amp; active</td></tr><tr><td>Assignment</td><td>= += -= *=</td><td>Store/update</td><td>count += 1</td></tr><tr><td>Unary</td><td>++ -- !</td><td>One operand</td><td>count++</td></tr><tr><td>Ternary</td><td>? :</td><td>Short if/else</td><td>ok ? "Yes" : "No"</td></tr><tr><td>Bitwise</td><td>&amp; | ^ ~ &lt;&lt; &gt;&gt;</td><td>Work on bits</td><td>a &amp; b</td></tr></table></div></div>
+        <div class="java-card blue"><h3>Remember these common traps</h3><ul><li>5 / 2 = 2 (integer division); 5.0 / 2 = 2.5.</li><li>For Strings, equals() compares content; == compares references.</li><li>Narrowing casts can lose information.</li></ul></div>
+        <button class="btn" data-java-go="2">Next: Examples →</button>
+      </section>
+      <section class="java-panel" data-java-panel="2">
+        <div class="java-card"><h3>Example 1 — variables and calculation</h3><pre><code>int quantity = 3;
+double price = 249.50;
+String product = "Notebook";
+boolean available = true;
+double total = quantity * price;
+System.out.println(product + ": " + total);</code></pre><p class="java-note">Output: Notebook: 748.5</p></div>
+        <div class="java-card"><h3>Example 2 — operators</h3><pre><code>int a = 10, b = 3;
+System.out.println(a / b);       // 3
+System.out.println(a % b);       // 1
+System.out.println(a >= b);      // true
+System.out.println(a > 0 && b > 0); // true</code></pre></div>
+        <div class="java-card green"><h3>Real-time Selenium example</h3><pre><code>String expectedTitle = "Amazon.com";
+String actualTitle = driver.getTitle();
+Assert.assertEquals(actualTitle, expectedTitle);</code></pre><p>String stores the titles; the assertion compares their content and fails if they differ.</p></div>
+        <button class="btn" data-java-go="3">Next: Interview Q&amp;A →</button>
+      </section>
+      <section class="java-panel" data-java-panel="3">
+        <div class="java-card"><h3>Basic, intermediate and advanced questions</h3>
+          <h4>Basic</h4><div class="java-qa">What is a data type? <p>It defines the kind of value a variable can store.</p></div>
+          <div class="java-qa">Name the eight primitive types. <p>byte, short, int, long, float, double, char and boolean.</p></div>
+          <div class="java-qa">What is an operator? <p>A symbol that performs an operation on values.</p></div>
+          <h4>Intermediate</h4><div class="java-qa">Primitive vs reference? <p>Primitive stores simple values; reference variables refer to objects such as String and arrays.</p></div>
+          <div class="java-qa">Local vs instance vs static? <p>Local belongs to a block; instance to an object; static to the class.</p></div>
+          <div class="java-qa">== vs equals() for String? <p>== compares references; equals() compares content.</p></div>
+          <h4>Advanced</h4><div class="java-qa">What does 5 / 2 return? <p>2, because integer division discards the fractional part.</p></div>
+          <div class="java-qa">Do local variables get default values? <p>No. They must be initialized before use.</p></div>
+        </div>
+        <button class="btn" data-java-go="4">Next: Practice →</button>
+      </section>
+      <section class="java-panel" data-java-panel="4">
+        <div class="java-card"><h3>Quick quiz</h3><p id="javaQuestion">Question 1 of 5: Which is a primitive type?</p><div id="javaOptions"></div><div id="javaFeedback" class="feedback" hidden></div><button class="btn" id="javaCheck">Check answer</button> <button class="btn secondary" id="javaNext">Next question</button></div>
+        <div class="java-card"><h3>Hands-on practice</h3><ol><li>Create variables for product name, price, quantity and availability.</li><li>Calculate total price and a discounted price.</li><li>Write a condition using && to check availability and quantity.</li><li>Compare two strings with equals().</li></ol></div>
+        <div class="java-card green"><h3>Quick revision</h3><ul><li>8 primitive types; String is a reference type.</li><li>Local, instance and static variables have different scopes.</li><li>Operators calculate, compare, combine and update values.</li><li>Use equals() for String content; integer division truncates.</li></ul><b>Interview one-liner:</b> Data types define what can be stored, variables name values, and operators perform actions on them.</div>
+        <button class="btn" id="javaFinish">Mark topic completed ✓</button>
+      </section>`;
+  }
+  function bindJavaDataTabs(mid, idx) {
+    function activate(n){document.querySelectorAll("[data-java-tab]").forEach(function(b){b.classList.toggle("active",Number(b.dataset.javaTab)===n);});document.querySelectorAll("[data-java-panel]").forEach(function(p){p.classList.toggle("active",Number(p.dataset.javaPanel)===n);});}
+    document.querySelectorAll("[data-java-tab],[data-java-go]").forEach(function(b){b.addEventListener("click",function(){activate(Number(b.dataset.javaTab!==undefined?b.dataset.javaTab:b.dataset.javaGo));});});
+    var qs=[{q:"Which is a primitive type?",o:["String","int","Array","Object"],a:1,e:"int is one of Java's eight primitive types."},{q:"What is 5 / 2?",o:["2.5","2","3","Error"],a:1,e:"Integer division returns 2."},{q:"Which compares String content?",o:["==","=","equals()","!="],a:2,e:"equals() compares content; == compares references."},{q:"Do local variables get defaults?",o:["Yes","No","Only int","Only String"],a:1,e:"Local variables must be initialized before use."},{q:"Which combines boolean conditions?",o:["+","&&","%","="],a:1,e:"&& is logical AND."}];
+    var qi=0,selected=-1;
+    function draw(){var q=qs[qi];document.getElementById("javaQuestion").textContent="Question "+(qi+1)+" of 5: "+q.q;document.getElementById("javaOptions").innerHTML=q.o.map(function(o,i){return '<label class="java-option"><input type="radio" name="javaOpt" value="'+i+'"> '+esc(o)+'</label>';}).join("");document.getElementById("javaFeedback").hidden=true;selected=-1;}
+    document.getElementById("javaOptions").addEventListener("change",function(e){if(e.target.name==="javaOpt")selected=Number(e.target.value);});
+    document.getElementById("javaCheck").addEventListener("click",function(){var q=qs[qi],f=document.getElementById("javaFeedback");f.hidden=false;f.className="feedback "+(selected===q.a?"ok":"bad");f.textContent=(selected===q.a?"Correct! ":"Try again. ")+q.e;});
+    document.getElementById("javaNext").addEventListener("click",function(){qi=(qi+1)%qs.length;draw();});draw();
+    document.getElementById("javaFinish").addEventListener("click",function(){var d=getDone(),m=findModule(mid);d[mid+"::"+m.topics[idx]]=true;save("sdetDoneV2",d);updateSidebar();document.getElementById("javaFinish").textContent="✓ Topic completed";});
+  }
+
   function pageLesson(mid, idx) {
     setActiveNav("paths");
     var m = findModule(mid);
@@ -217,7 +300,10 @@
       : '<span class="spacer"></span>';
 
     var toc, body;
-    if (lesson) {
+    if (mid === "java" && idx === 1) {
+      toc = '<div class="card toc"><h3>Java Fundamentals</h3><p class="muted">Topic 2 of 17</p><strong>Data Types, Variables and Operators</strong><p class="muted">Use the five tabs to learn, practise and revise.</p></div>';
+      body = javaDataTypesTabs();
+    } else if (lesson) {
       toc = '<div class="card toc"><h3>In this lesson</h3>' + SECTIONS.map(function (s) {
         return '<a href="#/lesson/' + mid + "/" + idx + '" data-scroll="sec-' + s[0] + '">' + s[1] + "</a>";
       }).join("") + "</div>";
@@ -246,6 +332,7 @@
       '<a class="btn secondary" href="#/module/' + mid + '">All ' + esc(m.name) + " topics</a></div>" +
       '<nav class="prev-next">' + prev + next + "</nav></article></div>";
 
+    if (mid === "java" && idx === 1) bindJavaDataTabs(mid, idx);
     document.getElementById("markDoneBtn").addEventListener("click", function () {
       var d = getDone(), key = mid + "::" + topic;
       if (d[key]) delete d[key]; else d[key] = true;
