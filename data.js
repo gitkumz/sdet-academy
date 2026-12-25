@@ -984,6 +984,102 @@ window.SDET_DATA = {
       "Java portability comes from bytecode plus a compatible JVM."
     ],
     "oneline": "The JDK provides development tools, javac compiles Java source into bytecode, and the JVM executes that bytecode on the target platform."
+  },
+  "java::Data types, variables and operators": {
+    "what": "A data type tells Java what kind of value a variable can store. A variable is a named place that holds a value. An operator performs an action such as adding, comparing or combining conditions.",
+    "why": "Java is strongly typed. Correct types make code clearer and prevent invalid operations. Variables store test data and actual results; operators calculate totals and validate expected behaviour.",
+    "how": [
+      "Declare with type name = value; for example int age = 25;",
+      "Primitive types store simple values: byte, short, int, long, float, double, char and boolean.",
+      "Reference types include String, arrays and class objects.",
+      "Local variables are inside methods/blocks; instance variables belong to objects; static variables belong to the class.",
+      "Arithmetic operators calculate; relational operators compare; logical operators combine conditions; assignment operators update values; ternary chooses between two expressions.",
+      "Widening conversions such as int to long are automatic. Narrowing such as double to int needs a cast and can lose information."
+    ],
+    "syntax": "int age = 25; String name = \"Kumar\"; boolean active = true;  Arithmetic: + - * / %  Relational: == != > < >= <=  Logical: && || !  Assignment: = += -=  Unary: ++ --  Ternary: condition ? value1 : value2. Note: 5 / 2 is 2 (integer division).",
+    "code": "public class DataTypesDemo {\n    public static void main(String[] args) {\n        int quantity = 3;\n        double price = 249.50;\n        String product = \"Notebook\";\n        boolean available = true;\n        double total = quantity * price;\n        boolean canBuy = available && quantity > 0;\n        String status = canBuy ? \"Available\" : \"Unavailable\";\n        System.out.println(product + \": \" + total);\n        System.out.println(status);\n    }\n}",
+    "framework": "In Selenium, String expectedTitle stores the expected page title, String actualTitle = driver.getTitle() stores the real title, and Assert.assertEquals(actualTitle, expectedTitle) validates it. A boolean can hold the result of equals(); int can store a retry count. Use descriptive names and equals() for String content.",
+    "flow": [
+      "Choose a suitable data type.",
+      "Declare and initialize a variable.",
+      "Read input or actual UI values into variables.",
+      "Use operators to calculate or compare.",
+      "Assert the expected result and report a useful failure message."
+    ],
+    "mistakes": [
+      "Using == instead of equals() for String content.",
+      "Reading a local variable before initializing it.",
+      "Assuming boolean has a fixed 1-bit storage size; Java does not specify a fixed size.",
+      "Forgetting integer division truncates the fractional part.",
+      "Narrowing a number without considering data loss."
+    ],
+    "qa": {
+      "basic": [
+        [
+          "What is a data type?",
+          "It defines what kind of value a variable can store."
+        ],
+        [
+          "Name the eight primitive types.",
+          "byte, short, int, long, float, double, char and boolean."
+        ],
+        [
+          "What is a variable?",
+          "A named storage location for a value."
+        ],
+        [
+          "What is an operator?",
+          "A symbol that performs an operation on values."
+        ]
+      ],
+      "intermediate": [
+        [
+          "Primitive vs reference types?",
+          "Primitive types hold simple values; reference variables refer to objects such as String, arrays and class instances."
+        ],
+        [
+          "Local vs instance vs static variables?",
+          "Local belongs to a block; instance belongs to an object; static belongs to the class."
+        ],
+        [
+          "== vs equals() for String?",
+          "== compares references; equals() compares String content."
+        ],
+        [
+          "What is type casting?",
+          "Converting one type to another; narrowing may lose information."
+        ]
+      ],
+      "advanced": [
+        [
+          "What is 5 / 2?",
+          "2, because integer division discards the fractional part."
+        ],
+        [
+          "Do local variables get default values?",
+          "No. Local variables must be initialized before they are read; fields do get default values."
+        ],
+        [
+          "How do you compare page titles?",
+          "Use Assert.assertEquals(driver.getTitle(), expectedTitle) or compare with String.equals()."
+        ]
+      ]
+    },
+    "practice": [
+      "Create productName, price, quantity and available variables.",
+      "Calculate total price and a discounted price.",
+      "Write a boolean condition using &&.",
+      "Compare two strings with equals().",
+      "Explain why 5 / 2 differs from 5.0 / 2."
+    ],
+    "revision": [
+      "8 primitive types; String is a reference type.",
+      "Variable syntax: type name = value;",
+      "Local, instance and static variables have different scopes.",
+      "Operators perform arithmetic, comparison, logic and assignment.",
+      "Use equals() for String content; integer division truncates."
+    ],
+    "oneline": "Data types define what kind of value can be stored, variables name those values, and operators perform actions on them."
   }
  },
  "coding": [
