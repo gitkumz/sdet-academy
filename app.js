@@ -1,0 +1,540 @@
+/* SDET Academy app engine — hash routing, rendering, progress.
+   Routes: #/ dashboard · #/paths · #/module/:id · #/lesson/:moduleId/:topicIndex
+           #/coding #/amazon #/qa #/quiz #/daily #/workspace #/mock #/progress */
+(function () {
+  "use strict";
+  var DATA = window.SDET_DATA;
+  var app = document.getElementById("app");
+
+  /* ---------- storage helpers ---------- */
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+  function getDone() { return load("sdetDoneV2", {}); }
+  function isDone(mid, topic) { return !!getDone()[mid + "::" + topic]; }
+  function totalTopics() { return DATA.modules.reduce(function (s, m) { return s + m.topics.length; }, 0); }
+  function doneCount() {
+    var d = getDone(), n = 0;
+    DATA.modules.forEach(function (m) { m.topics.forEach(function (t) { if (d[m.id + "::" + t]) n++; }); });
+    return n;
+  }
+  function moduleDone(m) { var d = getDone(); return m.topics.filter(function (t) { return d[m.id + "::" + t]; }).length; }
+  function hasLesson(mid, topic) { return !!DATA.lessons[mid + "::" + topic]; }
+  function detailedCount() { return Object.keys(DATA.lessons).length; }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  /* Light inline formatting for lesson text: `code` and **bold** */
+  function fmt(s) {
+    return esc(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+  function listHtml(items, ordered) {
+    if (!items || !items.length) return "";
+    var tag = ordered ? "ol" : "ul";
+    return "<" + tag + ">" + items.map(function (i) { return "<li>" + fmt(i) + "</li>"; }).join("") + "</" + tag + ">";
+  }
+
+  function updateSidebar() {
+    var total = totalTopics(), done = doneCount();
+    var pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById("sidePct").textContent = pct + "%";
+    document.getElementById("sideDone").textContent = done + " / " + total;
+    document.getElementById("sideRing").style.setProperty("--p", pct);
+  }
+  function setActiveNav(route) {
+    document.querySelectorAll("#mainNav a").forEach(function (a) {
+      a.classList.toggle("active", a.dataset.route === route);
+    });
+  }
+
+  /* ---------- shared components ---------- */
+  function moduleCard(m) {
+    var done = moduleDone(m), pct = Math.round(done / m.topics.length * 100);
+    var detailed = m.topics.filter(function (t) { return hasLesson(m.id, t); }).length;
+    return '<article class="module"><div class="mod-top"><span class="mod-icon">' + m.icon + '</span>' +
+      '<span class="tag' + (done === m.topics.length ? " done" : "") + '">' + done + "/" + m.topics.length + ' DONE</span></div>' +
+      "<h3>" + esc(m.name) + "</h3><p>" + esc(m.desc) + "</p>" +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="mod-bottom"><span class="muted">' + m.topics.length + " topics · " + detailed + ' detailed</span>' +
+      '<a class="open-btn" href="#/module/' + m.id + '">Explore →</a></div></article>';
+  }
+  function dailyHtml(compact) {
+    var saved = load("sdetDailyV2", {});
+    var items = DATA.daily.map(function (item, i) {
+      return '<li><label><input type="checkbox" data-daily="' + i + '"' + (saved[i] ? " checked" : "") +
+        "><span>" + esc(item) + "</span></label></li>";
+    }).join("");
+    var done = DATA.daily.filter(function (_, i) { return saved[i]; }).length;
+    var pct = Math.round(done / DATA.daily.length * 100);
+    return '<div class="card"><h2>📅 Daily learning plan</h2>' +
+      '<p class="muted">90-minute routine · <span id="dailySummary">' + done + " of " + DATA.daily.length + ' tasks done</span></p>' +
+      '<div class="bar"><i id="dailyBar" style="width:' + pct + '%"></i></div>' +
+      '<ul class="daily-list">' + items + "</ul>" +
+      (compact ? '<a class="btn secondary" href="#/daily">Open daily plan</a>' : "") + "</div>";
+  }
+  function bindDaily() {
+    document.querySelectorAll("[data-daily]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        var saved = load("sdetDailyV2", {});
+        saved[cb.dataset.daily] = cb.checked;
+        save("sdetDailyV2", saved);
+        var done = DATA.daily.filter(function (_, i) { return saved[i]; }).length;
+        var bar = document.getElementById("dailyBar"), sum = document.getElementById("dailySummary");
+        if (bar) bar.style.width = Math.round(done / DATA.daily.length * 100) + "%";
+        if (sum) sum.textContent = done + " of " + DATA.daily.length + " tasks done";
+      });
+    });
+  }
+
+  /* ---------- pages ---------- */
+  function pageDashboard() {
+    setActiveNav("dashboard");
+    var total = totalTopics(), done = doneCount(), pct = Math.round(done / total * 100);
+    var last = load("sdetLastLesson", null);
+    var continueHtml;
+    if (last) {
+      continueHtml = '<div class="continue-card"><strong>Continue learning</strong>' +
+        '<p class="muted" style="margin:4px 0 10px">' + esc(last.moduleName) + " · " + esc(last.topic) + "</p>" +
+        '<a class="btn" href="#/lesson/' + last.moduleId + "/" + last.topicIndex + '">Resume lesson →</a></div>';
+    } else {
+      continueHtml = '<div class="continue-card"><strong>Start here</strong>' +
+        '<p class="muted" style="margin:4px 0 10px">Selenium first, then TestNG — one topic at a time, perfect before next.</p>' +
+        '<a class="btn" href="#/lesson/selenium/0">Selenium Topic 1 →</a></div>';
+    }
+    app.innerHTML =
+      '<section class="hero"><div class="eyebrow">YOUR PRACTICAL SDET LEARNING SPACE</div>' +
+      "<h1>Learn it. Build it. <span>Explain it.</span></h1>" +
+      "<p>A structured path from Java fundamentals to production-style automation frameworks, with detailed lessons, practical code, interview questions and mock practice.</p>" +
+      '<div class="hero-badges"><span>✦ 11 learning paths</span><span>⌘ ' + total + ' topics</span><span>✓ ' +
+      detailedCount() + ' detailed lessons ready</span></div></section>' +
+      '<div class="dash-grid"><div>' +
+      '<section class="card"><h2>Progress overview</h2><div class="progress-overview">' +
+      '<div class="ring big" style="--p:' + pct + '"><span>' + pct + '%</span></div>' +
+      '<div><div class="stat-row">' +
+      '<div class="stat"><strong>' + done + '</strong><small>topics completed</small></div>' +
+      '<div class="stat"><strong>' + (total - done) + '</strong><small>topics remaining</small></div>' +
+      '<div class="stat"><strong>' + detailedCount() + '</strong><small>detailed lessons</small></div></div>' +
+      continueHtml + "</div></div></section>" +
+      '<div class="section-head"><div><h2>Your learning paths</h2><p>Follow the sequence and mark each topic when you are confident.</p></div>' +
+      '<a href="#/paths">View all paths →</a></div>' +
+      '<div class="modules">' + DATA.modules.slice(0, 4).map(moduleCard).join("") + "</div>" +
+      '</div><aside>' + dailyHtml(true) + "</aside></div>";
+    bindDaily();
+  }
+
+  function pagePaths() {
+    setActiveNav("paths");
+    app.innerHTML = '<div class="section-head"><div><h2>Learning paths</h2>' +
+      "<p>11 paths · " + totalTopics() + " topics. Detailed lessons are marked; the rest are in preparation, module by module.</p></div></div>" +
+      '<div class="modules">' + DATA.modules.map(moduleCard).join("") + "</div>";
+  }
+
+  function findModule(id) { return DATA.modules.find(function (m) { return m.id === id; }); }
+
+  function pageModule(id) {
+    setActiveNav("paths");
+    var m = findModule(id);
+    if (!m) { app.innerHTML = '<div class="card"><h2>Path not found</h2><p><a href="#/paths">Back to learning paths</a></p></div>'; return; }
+    var cards = m.topics.map(function (t, i) {
+      var detailed = hasLesson(m.id, t), done = isDone(m.id, t);
+      return '<article class="module"><div class="mod-top"><span class="mod-icon">' + m.icon + "</span>" +
+        (done ? '<span class="tag done">COMPLETED</span>'
+              : detailed ? '<span class="tag">DETAILED LESSON</span>'
+              : '<span class="tag pending">IN PREPARATION</span>') + "</div>" +
+        "<h3>" + (i + 1) + ". " + esc(t) + "</h3>" +
+        '<p>' + (detailed ? "Full 12-section lesson: explanation, code, framework example, interview Q&A."
+                          : "Detailed 12-section lesson is in preparation for this topic.") + "</p>" +
+        '<div class="mod-bottom"><span class="muted">Topic ' + (i + 1) + " of " + m.topics.length + "</span>" +
+        '<a class="open-btn" href="#/lesson/' + m.id + "/" + i + '">Open →</a></div></article>';
+    }).join("");
+    app.innerHTML = '<p><a href="#/paths">← All learning paths</a></p>' +
+      '<section class="hero"><div class="eyebrow">LEARNING PATH · ' + m.topics.length + ' TOPICS</div>' +
+      "<h1>" + m.icon + " " + esc(m.name) + "</h1><p>" + esc(m.desc) + "</p></section>" +
+      '<div class="modules">' + cards + "</div>";
+  }
+
+  var SECTIONS = [
+    ["what", "1. What is it?"], ["why", "2. Why do we need it?"], ["how", "3. How does it work?"],
+    ["syntax", "4. Syntax and important concepts"], ["code", "5. Java code example"],
+    ["framework", "6. Real-time framework example"], ["flow", "7. Execution flow"],
+    ["mistakes", "8. Common mistakes and troubleshooting"], ["qa", "9. Interview questions"],
+    ["practice", "10. Practice exercises"], ["revision", "11. Quick revision"],
+    ["oneline", "12. One-line interview answer"]
+  ];
+
+  function lessonBody(lesson) {
+    var html = "";
+    SECTIONS.forEach(function (sec) {
+      var key = sec[0], title = sec[1], val = lesson[key];
+      html += '<h2 id="sec-' + key + '">' + title + "</h2>";
+      if (key === "code") {
+        html += "<pre><code>" + esc(val) + "</code></pre>";
+      } else if (key === "qa") {
+        [["basic", "Basic"], ["intermediate", "Intermediate"], ["advanced", "Advanced"]].forEach(function (lvl) {
+          var items = (val && val[lvl[0]]) || [];
+          if (!items.length) return;
+          html += "<h3>" + lvl[1] + "</h3><ol>" + items.map(function (qa) {
+            return "<li><strong>" + fmt(qa[0]) + "</strong><br>" + fmt(qa[1]) + "</li>";
+          }).join("") + "</ol>";
+        });
+      } else if (key === "oneline") {
+        html += '<div class="callout success"><strong>Say it like this:</strong> ' + fmt(val) + "</div>";
+      } else if (key === "what") {
+        html += '<div class="callout">' + fmt(val) + "</div>";
+      } else if (Array.isArray(val)) {
+        html += listHtml(val, key === "how" || key === "flow" || key === "practice");
+      } else {
+        html += "<p>" + fmt(val) + "</p>";
+      }
+    });
+    return html;
+  }
+
+  function pageLesson(mid, idx) {
+    setActiveNav("paths");
+    var m = findModule(mid);
+    idx = parseInt(idx, 10);
+    if (!m || isNaN(idx) || idx < 0 || idx >= m.topics.length) {
+      app.innerHTML = '<div class="card"><h2>Lesson not found</h2><p><a href="#/paths">Back to learning paths</a></p></div>';
+      return;
+    }
+    var topic = m.topics[idx];
+    save("sdetLastLesson", { moduleId: mid, moduleName: m.name, topic: topic, topicIndex: idx });
+    var lesson = DATA.lessons[mid + "::" + topic];
+    var done = isDone(mid, topic);
+
+    var prev = idx > 0
+      ? '<a href="#/lesson/' + mid + "/" + (idx - 1) + '"><small>← Previous lesson</small>' + esc(m.topics[idx - 1]) + "</a>"
+      : '<span class="spacer"></span>';
+    var next = idx < m.topics.length - 1
+      ? '<a class="next" href="#/lesson/' + mid + "/" + (idx + 1) + '"><small>Next lesson →</small>' + esc(m.topics[idx + 1]) + "</a>"
+      : '<span class="spacer"></span>';
+
+    var toc, body;
+    if (lesson) {
+      toc = '<div class="card toc"><h3>In this lesson</h3>' + SECTIONS.map(function (s) {
+        return '<a href="#/lesson/' + mid + "/" + idx + '" data-scroll="sec-' + s[0] + '">' + s[1] + "</a>";
+      }).join("") + "</div>";
+      body = lessonBody(lesson);
+    } else {
+      toc = '<div class="card toc"><h3>Lesson outline</h3>' + SECTIONS.map(function (s) {
+        return "<a>" + s[1] + "</a>";
+      }).join("") + "</div>";
+      body = '<div class="card pending-box"><div class="big">🛠️</div>' +
+        "<h2>Detailed lesson in preparation</h2>" +
+        '<p class="muted">This topic will get the full 12-section treatment — definition, why, how, syntax, Java code, ' +
+        "framework example, execution flow, common mistakes, interview Q&amp;A (basic / intermediate / advanced), " +
+        "practice, quick revision and a one-line answer. Content is being filled module by module in priority order: " +
+        "Selenium, TestNG, Java, Framework, API, SQL, Cucumber, Testing, DSA, DevOps, Advanced.</p>" +
+        '<p><a class="btn secondary" href="#/module/' + mid + '">Back to ' + esc(m.name) + " topics</a></p></div>";
+    }
+
+    app.innerHTML =
+      '<p><a href="#/module/' + mid + '">← ' + esc(m.name) + "</a></p>" +
+      '<div class="lesson-layout">' + toc +
+      '<article class="card lesson"><div class="eyebrow">' + esc(m.name.toUpperCase()) +
+      " · TOPIC " + (idx + 1) + " OF " + m.topics.length + (lesson ? " · DETAILED LESSON" : "") + "</div>" +
+      "<h1>" + esc(topic) + "</h1>" + body +
+      '<div class="lesson-actions">' +
+      '<button class="btn" id="markDoneBtn">' + (done ? "✓ Completed (click to undo)" : "✓ Mark topic completed") + "</button>" +
+      '<a class="btn secondary" href="#/module/' + mid + '">All ' + esc(m.name) + " topics</a></div>" +
+      '<nav class="prev-next">' + prev + next + "</nav></article></div>";
+
+    document.getElementById("markDoneBtn").addEventListener("click", function () {
+      var d = getDone(), key = mid + "::" + topic;
+      if (d[key]) delete d[key]; else d[key] = true;
+      save("sdetDoneV2", d);
+      updateSidebar();
+      pageLesson(mid, idx);
+    });
+    document.querySelectorAll("[data-scroll]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var el = document.getElementById(a.dataset.scroll);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function pageCoding() {
+    setActiveNav("coding");
+    app.innerHTML = '<div class="section-head"><div><h2>Coding practice</h2>' +
+      "<p>Try each problem before opening the hint or solution. Explain time/space complexity aloud.</p></div></div>" +
+      DATA.coding.map(function (c, i) {
+        return '<div class="coding-item"><h3>' + (i + 1) + ". " + esc(c.title) + "</h3><p>" + esc(c.prompt) + "</p>" +
+          "<details><summary>Hint</summary><p>" + esc(c.hint) + "</p></details>" +
+          "<details><summary>Show one possible solution</summary><pre><code>" + esc(c.solution) + "</code></pre></details></div>";
+      }).join("");
+  }
+
+  function pageAmazon() {
+    setActiveNav("amazon");
+    var a = DATA.amazon;
+    app.innerHTML =
+      '<section class="hero"><div class="eyebrow">END-TO-END AUTOMATION PROJECT</div>' +
+      "<h1>Amazon E-commerce Automation</h1><p>" + esc(a.overview) + "</p>" +
+      '<div class="hero-badges"><span>☕ Java</span><span>🌐 Selenium</span><span>🧪 TestNG</span><span>📊 Reports</span></div></section>' +
+      '<div class="card lesson"><h2>Project structure</h2><p>' + esc(a.structure) + "</p>" +
+      "<h2>Test scenarios</h2>" + listHtml(a.scenarios, true) +
+      "<h2>Deliverables</h2>" + listHtml(a.deliverables, false) +
+      '<div class="callout"><strong>Interview angle:</strong> dynamic XPath for product cards, explicit waits for results, ' +
+      "price text parsing (₹, commas) to double for max/min and sort validation, DataProvider-driven search keywords, " +
+      "ThreadLocal driver for parallel runs.</div></div>";
+  }
+
+  function pageQA() {
+    setActiveNav("qa");
+    app.innerHTML = '<div class="section-head"><div><h2>Interview Q&amp;A</h2>' +
+      "<p>Concise answers — expand each with a practical example from your framework.</p></div></div>" +
+      '<p><input type="text" id="qaSearch" placeholder="Search questions…" style="width:100%;max-width:520px"></p>' +
+      '<div id="qaList"></div>';
+    var list = document.getElementById("qaList");
+    function render(q) {
+      var items = DATA.qa.filter(function (x) {
+        return (x[0] + " " + x[1]).toLowerCase().indexOf(q) !== -1;
+      });
+      list.innerHTML = items.length ? items.map(function (x) {
+        return '<div class="qa-item"><h3>' + esc(x[0]) + "</h3><p>" + esc(x[1]) + "</p></div>";
+      }).join("") : '<div class="card">No matching questions.</div>';
+    }
+    render("");
+    document.getElementById("qaSearch").addEventListener("input", function (e) {
+      render(e.target.value.toLowerCase());
+    });
+  }
+
+  function pageQuiz() {
+    setActiveNav("quiz");
+    var answers = {};
+    app.innerHTML = '<div class="section-head"><div><h2>Mock test</h2>' +
+      "<p>" + DATA.quiz.length + " questions · choose one answer each, submit for score and explanations.</p></div></div>" +
+      '<div class="card" id="quizArea"></div>';
+    var area = document.getElementById("quizArea");
+    area.innerHTML = DATA.quiz.map(function (q, i) {
+      return '<div style="margin-bottom:22px"><h3>' + (i + 1) + ". " + esc(q.q) + "</h3>" +
+        q.o.map(function (o, j) {
+          return '<button class="quiz-opt" data-q="' + i + '" data-o="' + j + '">' +
+            String.fromCharCode(65 + j) + ". " + esc(o) + "</button>";
+        }).join("") + '<div id="fb-' + i + '"></div></div>';
+    }).join("") +
+      '<button class="btn" id="quizSubmit">Submit answers</button> ' +
+      '<button class="btn ghost" id="quizRetry">Try again</button><div id="quizScore" style="margin-top:14px"></div>';
+    area.querySelectorAll(".quiz-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        answers[btn.dataset.q] = parseInt(btn.dataset.o, 10);
+        area.querySelectorAll('[data-q="' + btn.dataset.q + '"]').forEach(function (b) {
+          b.classList.toggle("selected", b === btn);
+        });
+      });
+    });
+    document.getElementById("quizRetry").addEventListener("click", pageQuiz);
+    document.getElementById("quizSubmit").addEventListener("click", function () {
+      if (Object.keys(answers).length < DATA.quiz.length) {
+        document.getElementById("quizScore").innerHTML =
+          '<div class="feedback bad">Please answer all ' + DATA.quiz.length + " questions first.</div>";
+        return;
+      }
+      var score = 0;
+      DATA.quiz.forEach(function (q, i) {
+        var ok = answers[i] === q.a;
+        if (ok) score++;
+        document.getElementById("fb-" + i).innerHTML =
+          '<div class="feedback ' + (ok ? "ok" : "bad") + '">' + (ok ? "Correct. " : "Not quite. ") + esc(q.e) + "</div>";
+      });
+      document.getElementById("quizScore").innerHTML =
+        '<div class="feedback ' + (score >= DATA.quiz.length - 1 ? "ok" : "bad") + '"><strong>Your score: ' +
+        score + "/" + DATA.quiz.length + "</strong> · " +
+        (score === DATA.quiz.length ? "Excellent work!" : "Review the explanations and retry.") + "</div>";
+    });
+  }
+
+  function pageDaily() {
+    setActiveNav("daily");
+    app.innerHTML = '<div class="section-head"><div><h2>Daily study plan</h2>' +
+      "<p>Tick tasks as you complete them; progress is saved in this browser.</p></div></div>" +
+      '<div class="dash-grid"><div>' + dailyHtml(false) + "</div>" +
+      '<aside><div class="card"><h2>Weekly rotation</h2><ul>' +
+      "<li>Mon — Selenium topic + code</li><li>Tue — TestNG topic + XML practice</li>" +
+      "<li>Wed — Java + coding problems</li><li>Thu — Framework / Amazon project</li>" +
+      "<li>Fri — API + SQL</li><li>Sat — Mock interview + quiz</li>" +
+      "<li>Sun — Revision of the week's one-line answers</li></ul></div></aside></div>";
+    bindDaily();
+  }
+
+  var CODE_TASKS = {
+    duplicates: { label: "Duplicate characters", prompt: "Print duplicate characters in \"automation\".",
+      code: "import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) {\n        String s = \"automation\";\n        // TODO: count frequency, print chars with count > 1\n    }\n}\n" },
+    dropdown: { label: "Custom dropdown", prompt: "Open a custom dropdown, wait for options, click \"India\".",
+      code: "import org.openqa.selenium.*;\nimport org.openqa.selenium.chrome.ChromeDriver;\nimport org.openqa.selenium.support.ui.*;\nimport java.time.Duration;\nimport java.util.List;\n\npublic class Practice {\n    public static void main(String[] args) {\n        WebDriver driver = new ChromeDriver();\n        // TODO: click dropdown, wait options, loop, click India\n        driver.quit();\n    }\n}\n" },
+    prices: { label: "Max price from list", prompt: "Collect price elements, parse to double, print maximum.",
+      code: "import org.openqa.selenium.*;\nimport java.util.List;\n\npublic class Practice {\n    // TODO: findElements price locator, clean text, parse, track max\n}\n" }
+  };
+
+  function pageWorkspace() {
+    setActiveNav("workspace");
+    app.innerHTML = '<div class="section-head"><div><h2>Java code workspace</h2>' +
+      "<p>Draft, edit and copy Java solutions. This is a practice editor — it does not compile or run Java in the browser; use Eclipse/IntelliJ to execute.</p></div></div>" +
+      '<div class="card"><p><select id="codeTask">' +
+      Object.keys(CODE_TASKS).map(function (k) {
+        return '<option value="' + k + '">' + esc(CODE_TASKS[k].label) + "</option>";
+      }).join("") + '</select></p><p class="muted" id="codePrompt"></p>' +
+      '<textarea class="code-editor" id="codeEditor" spellcheck="false"></textarea>' +
+      '<p style="margin-top:12px"><button class="btn" id="copyCode">Copy code</button> ' +
+      '<span class="muted" id="copyStatus"></span></p></div>';
+    var sel = document.getElementById("codeTask");
+    function loadTask() {
+      var t = CODE_TASKS[sel.value];
+      document.getElementById("codePrompt").textContent = t.prompt;
+      document.getElementById("codeEditor").value =
+        load("sdetCode_" + sel.value, t.code);
+    }
+    sel.addEventListener("change", loadTask);
+    document.getElementById("codeEditor").addEventListener("input", function (e) {
+      save("sdetCode_" + sel.value, e.target.value);
+    });
+    document.getElementById("copyCode").addEventListener("click", function () {
+      var editor = document.getElementById("codeEditor");
+      var done = function () { document.getElementById("copyStatus").textContent = "Code copied."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(editor.value).then(done, function () {
+          editor.select(); document.getElementById("copyStatus").textContent = "Press Ctrl+C to copy.";
+        });
+      } else { editor.select(); document.getElementById("copyStatus").textContent = "Press Ctrl+C to copy."; }
+    });
+    loadTask();
+  }
+
+  var mockIndex = 0;
+  function pageMock() {
+    setActiveNav("mock");
+    var q = DATA.mock[mockIndex];
+    var ratings = load("sdetMockRatingsV2", {});
+    app.innerHTML = '<div class="section-head"><div><h2>Mock interview</h2>' +
+      "<p>Answer aloud first (1–2 minutes), then reveal the checklist and rate yourself.</p></div>" +
+      '<span class="tag">Question ' + (mockIndex + 1) + " of " + DATA.mock.length + "</span></div>" +
+      '<div class="card"><span class="tag">' + esc(q.topic) + "</span>" +
+      '<h2 style="margin-top:12px">' + esc(q.q) + "</h2>" +
+      '<button class="btn secondary" id="revealBtn">Reveal answer checklist</button>' +
+      '<div id="mockPoints" hidden><p><strong>Points a strong answer should cover:</strong></p>' +
+      listHtml(q.points, false) + "</div>" +
+      "<h3>How would you rate your answer?</h3>" +
+      '<div class="rating-row">' +
+      ["Needs revision", "Good", "Strong"].map(function (r) {
+        return '<button class="btn ' + (ratings[mockIndex] === r ? "" : "ghost") + '" data-rate="' + r + '">' + r + "</button>";
+      }).join("") + '</div><p class="muted" id="mockRating">' +
+      (ratings[mockIndex] ? "Self-rating saved: " + esc(ratings[mockIndex]) : "") + "</p>" +
+      '<div class="lesson-actions"><button class="btn ghost" id="mockPrev">← Previous</button>' +
+      '<button class="btn" id="mockNext">' + (mockIndex === DATA.mock.length - 1 ? "Restart interview" : "Next question →") + "</button></div></div>";
+    document.getElementById("revealBtn").addEventListener("click", function () {
+      document.getElementById("mockPoints").hidden = false;
+    });
+    document.querySelectorAll("[data-rate]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var r = load("sdetMockRatingsV2", {});
+        r[mockIndex] = btn.dataset.rate;
+        save("sdetMockRatingsV2", r);
+        pageMock();
+      });
+    });
+    document.getElementById("mockPrev").addEventListener("click", function () {
+      mockIndex = (mockIndex - 1 + DATA.mock.length) % DATA.mock.length; pageMock();
+    });
+    document.getElementById("mockNext").addEventListener("click", function () {
+      mockIndex = (mockIndex + 1) % DATA.mock.length; pageMock();
+    });
+  }
+
+  function pageProgress() {
+    setActiveNav("progress");
+    var total = totalTopics(), done = doneCount(), pct = Math.round(done / total * 100);
+    app.innerHTML = '<div class="section-head"><div><h2>My progress</h2>' +
+      "<p>Stored in this browser on this device (localStorage).</p></div>" +
+      '<button class="btn ghost" id="resetProgress">Reset progress</button></div>' +
+      '<div class="card"><div class="progress-overview">' +
+      '<div class="ring big" style="--p:' + pct + '"><span>' + pct + '%</span></div>' +
+      "<div><strong>" + done + " of " + total + " topics completed</strong>" +
+      '<p class="muted">' + detailedCount() + " detailed lessons available · " +
+      (total - detailedCount()) + " in preparation</p></div></div>" +
+      DATA.modules.map(function (m) {
+        var d = moduleDone(m), p = Math.round(d / m.topics.length * 100);
+        return '<div class="progress-row"><span>' + m.icon + " <strong>" + esc(m.name) + "</strong></span>" +
+          '<span class="bar"><i style="width:' + p + '%"></i></span><span class="muted">' + d + "/" + m.topics.length + "</span></div>";
+      }).join("") + "</div>";
+    document.getElementById("resetProgress").addEventListener("click", function () {
+      if (window.confirm("Reset all topic completion saved in this browser?")) {
+        save("sdetDoneV2", {});
+        updateSidebar();
+        pageProgress();
+      }
+    });
+  }
+
+  /* ---------- search across all topics ---------- */
+  function initSearch() {
+    var input = document.getElementById("globalSearch");
+    var box = document.getElementById("searchResults");
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      if (q.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+      var hits = [];
+      DATA.modules.forEach(function (m) {
+        m.topics.forEach(function (t, i) {
+          if ((t + " " + m.name).toLowerCase().indexOf(q) !== -1) {
+            hits.push({ m: m, t: t, i: i });
+          }
+        });
+      });
+      box.innerHTML = hits.length ? hits.slice(0, 12).map(function (h) {
+        return '<a href="#/lesson/' + h.m.id + "/" + h.i + '">' + esc(h.t) +
+          "<small>" + esc(h.m.name) + (hasLesson(h.m.id, h.t) ? " · detailed lesson" : " · in preparation") + "</small></a>";
+      }).join("") : '<a>No topics match "' + esc(input.value) + '"</a>';
+      box.hidden = false;
+    });
+    box.addEventListener("click", function () { box.hidden = true; input.value = ""; });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".search-wrap")) box.hidden = true;
+    });
+  }
+
+  /* ---------- router (hash-based: Back/Forward work natively) ---------- */
+  function route() {
+    var hash = window.location.hash || "#/";
+    var parts = hash.replace(/^#\//, "").split("/");
+    var page = parts[0] || "";
+    closeSidebar();
+    if (page === "") pageDashboard();
+    else if (page === "paths") pagePaths();
+    else if (page === "module") pageModule(parts[1]);
+    else if (page === "lesson") pageLesson(parts[1], parts[2]);
+    else if (page === "coding") pageCoding();
+    else if (page === "amazon") pageAmazon();
+    else if (page === "qa") pageQA();
+    else if (page === "quiz") pageQuiz();
+    else if (page === "daily") pageDaily();
+    else if (page === "workspace") pageWorkspace();
+    else if (page === "mock") pageMock();
+    else if (page === "progress") pageProgress();
+    else pageDashboard();
+    updateSidebar();
+  }
+
+  /* ---------- mobile sidebar ---------- */
+  var sidebar = document.getElementById("sidebar"), scrim = document.getElementById("scrim");
+  function closeSidebar() { sidebar.classList.remove("open"); scrim.classList.remove("show"); }
+  document.getElementById("menuBtn").addEventListener("click", function () {
+    sidebar.classList.toggle("open");
+    scrim.classList.toggle("show", sidebar.classList.contains("open"));
+  });
+  scrim.addEventListener("click", closeSidebar);
+
+  window.addEventListener("hashchange", route);
+  initSearch();
+  route();
+})();
