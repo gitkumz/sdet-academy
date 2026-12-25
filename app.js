@@ -197,6 +197,127 @@
   }
 
 
+  function seleniumFundamentalsTabs() {
+    return `
+      <div class="java-lesson-head">
+        <div class="java-breadcrumb">Learning Paths › Selenium WebDriver › <b>Selenium fundamentals</b></div>
+        <div class="java-title-row"><div><div class="eyebrow">SELENIUM WEBDRIVER · BEGINNER</div><h1>Selenium fundamentals</h1><p>Understand what Selenium is, how WebDriver controls a browser, and how to write your first Java automation test.</p></div><span class="java-read-time">◷ 25 min · Beginner</span></div>
+      </div>
+      <div class="java-tabs">
+        <button class="java-tab active" data-sel-tab="0">Overview</button><button class="java-tab" data-sel-tab="1">Explanation</button><button class="java-tab" data-sel-tab="2">Examples</button><button class="java-tab" data-sel-tab="3">Interview Q&amp;A</button><button class="java-tab" data-sel-tab="4">Practice</button>
+      </div>
+      <section class="java-panel active" data-sel-panel="0">
+        <div class="java-grid three">
+          <div class="java-card blue"><h3>🎯 In simple words</h3><p>Selenium is a browser automation tool. It lets Java code perform browser actions such as opening a page, finding elements, clicking buttons and checking text.</p></div>
+          <div class="java-card gold"><h3>💡 Real-life example</h3><p>A tester repeatedly checks login, search and checkout flows. Selenium automates those repeatable browser checks and reports whether expected results appear.</p></div>
+          <div class="java-card green"><h3>✅ Learning goals</h3><ul><li>Understand Selenium components</li><li>Know WebDriver architecture</li><li>Create a browser session</li><li>Write a first Java test</li><li>Close sessions correctly</li></ul></div>
+        </div>
+        <div class="java-card"><h3>What Selenium can automate</h3><ul><li>Web application workflows in supported browsers.</li><li>Form entry, links, buttons, dropdowns and browser navigation.</li><li>UI validations as part of regression and smoke test suites.</li></ul><div class="callout warn">Selenium is for web browsers. It does not directly automate desktop applications or bypass CAPTCHA and other human-verification controls.</div></div>
+        <button class="btn" data-sel-go="1">Start explanation →</button>
+      </section>
+      <section class="java-panel" data-sel-panel="1">
+        <div class="java-card"><h3>1. Main Selenium components</h3><div class="table-wrap"><table><tr><th>Component</th><th>Purpose</th></tr><tr><td>Selenium WebDriver</td><td>API used by test code to control browsers.</td></tr><tr><td>Browser driver / browser implementation</td><td>Receives WebDriver commands and communicates with the browser.</td></tr><tr><td>Selenium IDE</td><td>Browser extension for recording and playing back simple flows.</td></tr><tr><td>Selenium Grid</td><td>Runs tests across remote machines, browsers or environments.</td></tr></table></div></div>
+        <div class="java-card"><h3>2. WebDriver architecture</h3><ol><li>Your Java test calls a Selenium WebDriver method.</li><li>The Selenium client sends a command using the W3C WebDriver protocol.</li><li>The browser-specific driver or browser's WebDriver implementation handles the command.</li><li>The browser performs the action and returns a response.</li><li>Your test checks the result with an assertion.</li></ol><p class="java-note">Remember the flow: Java test → Selenium client → WebDriver protocol → browser driver → browser.</p></div>
+        <div class="java-card purple"><h3>3. Important interfaces and classes</h3><ul><li><code>WebDriver</code>: browser-level actions such as <code>get()</code>, <code>getTitle()</code> and <code>quit()</code>.</li><li><code>ChromeDriver</code>, <code>FirefoxDriver</code>, <code>EdgeDriver</code>: browser-specific implementations.</li><li><code>WebElement</code>: represents an element on the page.</li><li><code>By</code>: locator strategies such as ID, CSS Selector and XPath.</li><li><code>WebDriverWait</code>: explicit waiting for a condition.</li></ul><div class="callout">Declare the variable using the interface: <code>WebDriver driver = new ChromeDriver();</code>. This makes switching browser implementations easier.</div></div>
+        <div class="java-card"><h3>4. Setup basics</h3><p>Add Selenium Java dependencies to your Maven project. With current Selenium 4 releases, Selenium Manager can help manage browser drivers automatically. Keep browser and Selenium versions compatible.</p><pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.seleniumhq.selenium&lt;/groupId&gt;
+  &lt;artifactId&gt;selenium-java&lt;/artifactId&gt;
+  &lt;version&gt;YOUR_COMPATIBLE_VERSION&lt;/version&gt;
+&lt;/dependency&gt;</code></pre><p class="java-note">Use a current compatible version in your project rather than copying an old version blindly.</p></div>
+        <button class="btn" data-sel-go="2">Next: Examples →</button>
+      </section>
+      <section class="java-panel" data-sel-panel="2">
+        <div class="java-card"><h3>Example 1 — first Selenium Java program</h3><pre><code>import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FirstSeleniumTest {
+    public static void main(String[] args) {
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            driver.manage().window().maximize();
+            driver.get("https://example.com");
+
+            System.out.println("Title: " + driver.getTitle());
+            System.out.println("URL: " + driver.getCurrentUrl());
+        } finally {
+            driver.quit();
+        }
+    }
+}</code></pre><p class="java-note">Expected result: the browser opens example.com, prints its page title and URL, and then closes the browser session.</p></div>
+        <div class="java-card green"><h3>Example 2 — simple TestNG validation</h3><pre><code>import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+public class TitleTest {
+    @Test
+    public void verifyPageTitle() {
+        WebDriver driver = new ChromeDriver();
+        try {
+            driver.get("https://example.com");
+            Assert.assertEquals(driver.getTitle(), "Example Domain");
+        } finally {
+            driver.quit();
+        }
+    }
+}</code></pre><p>In a real framework, create and close the driver in shared setup and teardown methods rather than duplicating driver creation in every test.</p></div>
+        <div class="java-card"><h3>Important cleanup methods</h3><div class="table-wrap"><table><tr><th>Method</th><th>What it does</th></tr><tr><td><code>close()</code></td><td>Closes the current browser window.</td></tr><tr><td><code>quit()</code></td><td>Closes all windows and ends the WebDriver session.</td></tr></table></div><div class="callout warn">Use <code>quit()</code> in teardown to prevent leftover browser sessions. Do not use the driver after quitting it.</div></div>
+        <button class="btn" data-sel-go="3">Next: Interview Q&amp;A →</button>
+      </section>
+      <section class="java-panel" data-sel-panel="3">
+        <div class="java-card"><h3>Basic questions</h3>
+          <div class="java-qa">1. What is Selenium WebDriver?<p>An API that allows test code to automate browser actions using the WebDriver standard.</p></div>
+          <div class="java-qa">2. Which languages can work with Selenium?<p>Java, Python, C#, JavaScript and other supported language bindings.</p></div>
+          <div class="java-qa">3. What is WebDriver?<p>An interface/API that provides commands to control a browser.</p></div>
+          <h3>Intermediate questions</h3>
+          <div class="java-qa">4. How does Selenium communicate with the browser?<p>The client uses the W3C WebDriver protocol to send commands to the browser driver or browser implementation.</p></div>
+          <div class="java-qa">5. Difference between close() and quit()?<p>close() closes the current window; quit() closes all windows and ends the session.</p></div>
+          <div class="java-qa">6. Why use WebDriver as the reference type?<p>It reduces coupling to a specific browser implementation and makes browser selection easier.</p></div>
+          <h3>Advanced questions</h3>
+          <div class="java-qa">7. How do you make Selenium tests reliable in a framework?<p>Use explicit waits, stable locators, isolated test data, reusable page objects, clear assertions, logging and reliable teardown.</p></div>
+          <div class="java-qa">8. Can Selenium automate CAPTCHA?<p>Tests should not attempt to bypass CAPTCHA. Use an approved test-environment strategy, such as a test hook or provider-supported test mode.</p></div>
+          <div class="java-qa">9. What is Selenium Grid?<p>A way to run WebDriver tests against remote browser instances and distribute execution across environments.</p></div>
+        </div>
+        <button class="btn" data-sel-go="4">Next: Practice →</button>
+      </section>
+      <section class="java-panel" data-sel-panel="4">
+        <div class="java-card"><h3>Quick quiz</h3><p id="selQuestion">Question 1 of 5</p><div id="selOptions"></div><div id="selFeedback" class="feedback" hidden></div><button class="btn" id="selCheck">Check answer</button> <button class="btn secondary" id="selNext">Next question</button></div>
+        <div class="java-card"><h3>Hands-on practice</h3><ol><li>Create a Maven project and add Selenium Java.</li><li>Launch Chrome and open <code>https://example.com</code>.</li><li>Print the title and current URL.</li><li>Assert the expected title using TestNG.</li><li>Move driver setup and teardown into a reusable BaseTest.</li></ol></div>
+        <div class="java-card green"><h3>Quick revision</h3><ul><li>Selenium WebDriver automates browser interactions.</li><li>WebDriver is the interface; ChromeDriver is one implementation.</li><li>The WebDriver protocol connects the client and browser.</li><li>Use assertions to validate expected results.</li><li>Use <code>quit()</code> to end the session.</li></ul><b>Interview one-liner:</b> Selenium WebDriver is a browser automation API that lets test scripts interact with real browsers through the W3C WebDriver protocol.</div>
+        <button class="btn" id="selFinish">Mark topic completed ✓</button>
+      </section>`;
+  }
+
+  function bindSeleniumFundamentals(mid, idx) {
+    function activate(n) {
+      document.querySelectorAll("[data-sel-tab]").forEach(function(b) { b.classList.toggle("active", Number(b.dataset.selTab) === n); });
+      document.querySelectorAll("[data-sel-panel]").forEach(function(p) { p.classList.toggle("active", Number(p.dataset.selPanel) === n); });
+    }
+    document.querySelectorAll("[data-sel-tab],[data-sel-go]").forEach(function(b) {
+      b.addEventListener("click", function() { activate(Number(b.dataset.selTab !== undefined ? b.dataset.selTab : b.dataset.selGo)); });
+    });
+    var questions = [
+      {q:"Which interface is commonly used as the WebDriver reference type?",o:["ChromeDriver","WebDriver","By","WebElement"],a:1,e:"WebDriver is the interface used as the browser-control reference type."},
+      {q:"Which method ends the complete WebDriver session?",o:["close()","stop()","quit()","exit()"],a:2,e:"quit() closes all windows and ends the session."},
+      {q:"Which protocol does Selenium WebDriver use?",o:["FTP","W3C WebDriver","SMTP","SSH"],a:1,e:"Selenium WebDriver follows the W3C WebDriver standard."},
+      {q:"What does WebElement represent?",o:["A browser","A page element","A test suite","A driver executable"],a:1,e:"WebElement represents an element in the web page."},
+      {q:"Where should a shared framework usually close the driver?",o:["In every locator","In teardown","Inside every assertion","Nowhere"],a:1,e:"A teardown method such as @AfterMethod can reliably close the test's browser session."}
+    ];
+    var qi=0, selected=-1;
+    function draw() {
+      var q=questions[qi];
+      document.getElementById("selQuestion").textContent="Question "+(qi+1)+" of "+questions.length+": "+q.q;
+      document.getElementById("selOptions").innerHTML=q.o.map(function(o,i){return '<label class="java-option"><input type="radio" name="selOpt" value="'+i+'"> '+esc(o)+'</label>';}).join("");
+      document.getElementById("selFeedback").hidden=true; selected=-1;
+    }
+    document.getElementById("selOptions").addEventListener("change",function(e){if(e.target.name==="selOpt")selected=Number(e.target.value);});
+    document.getElementById("selCheck").addEventListener("click",function(){var q=questions[qi],f=document.getElementById("selFeedback");f.hidden=false;f.className="feedback "+(selected===q.a?"ok":"bad");f.textContent=(selected===q.a?"Correct! ":"Review: ")+q.e;});
+    document.getElementById("selNext").addEventListener("click",function(){qi=(qi+1)%questions.length;draw();});
+    document.getElementById("selFinish").addEventListener("click",function(){var d=getDone(),m=findModule(mid);d[mid+"::"+m.topics[idx]]=true;save("sdetDoneV2",d);updateSidebar();document.getElementById("selFinish").textContent="✓ Topic completed";});
+    draw();
+  }
+
   function javaDataTypesTabs() {
     return `
       <div class="java-lesson-head">
@@ -300,7 +421,10 @@ Assert.assertEquals(actualTitle, expectedTitle);</code></pre><p>String stores th
       : '<span class="spacer"></span>';
 
     var toc, body;
-    if (mid === "java" && idx === 1) {
+    if (mid === "selenium" && idx === 0) {
+      toc = '<div class="card toc"><h3>Selenium WebDriver</h3><p class="muted">Topic 1 of 13</p><strong>Selenium fundamentals</strong><p class="muted">Learn the architecture, setup and real automation flow.</p></div>';
+      body = seleniumFundamentalsTabs();
+    } else if (mid === "java" && idx === 1) {
       toc = '<div class="card toc"><h3>Java Fundamentals</h3><p class="muted">Topic 2 of 17</p><strong>Data Types, Variables and Operators</strong><p class="muted">Use the five tabs to learn, practise and revise.</p></div>';
       body = javaDataTypesTabs();
     } else if (lesson) {
@@ -332,6 +456,7 @@ Assert.assertEquals(actualTitle, expectedTitle);</code></pre><p>String stores th
       '<a class="btn secondary" href="#/module/' + mid + '">All ' + esc(m.name) + " topics</a></div>" +
       '<nav class="prev-next">' + prev + next + "</nav></article></div>";
 
+    if (mid === "selenium" && idx === 0) bindSeleniumFundamentals(mid, idx);
     if (mid === "java" && idx === 1) bindJavaDataTabs(mid, idx);
     document.getElementById("markDoneBtn").addEventListener("click", function () {
       var d = getDone(), key = mid + "::" + topic;
