@@ -369,7 +369,92 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function moduleCard(m){let d=getDone(),done=m.topics.filter(t=>d[m.id+':'+t]).length;return `<div class="module"><div class="modtop"><div class="modicon">${m.icon}</div><span class="tag">${done}/${m.topics.length} DONE</span></div><h3>${m.name}</h3><p>${m.desc}</p><div class="progress"><i style="width:${done/m.topics.length*100}%"></i></div><div class="modbottom"><span>${m.topics.length} topics</span><button class="openbtn" onclick="openModule('${m.id}')">Explore →</button></div></div>`}
 function renderModules(){let q=(document.getElementById('moduleSearch')?.value||'').toLowerCase();let filtered=modules.filter(m=>(m.name+' '+m.desc).toLowerCase().includes(q));document.getElementById('allModules').innerHTML=filtered.map(moduleCard).join('');document.getElementById('dashModules').innerHTML=modules.slice(0,3).map(moduleCard).join('')+`<div class="module"><div class="modtop"><div class="modicon">🛒</div><span class="tag">REAL-WORLD PROJECT</span></div><h3>Amazon E-commerce Automation</h3><p>Build an end-to-end Java, Selenium and TestNG portfolio project.</p><div class="modbottom"><span>15+ scenarios</span><button class="openbtn" onclick="showPage('amazon')">Explore →</button></div></div>`}
-function openModule(id){if(id==='testng'){openLesson(id);return}let m=modules.find(x=>x.id===id);let d=getDone();document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">LEARNING PATH</div><h1>${m.icon} ${m.name}</h1><p class="muted">${m.desc}</p><div class="callout">This path is included in your study roadmap. The topic checklist below helps you track your progress. Detailed lesson content will be added topic by topic.</div><h2>Topics</h2>${m.topics.map(t=>`<div class="question"><b>${t}</b><p>${d[id+':'+t]?'✓ Completed':'Not completed yet'}</p><div class="actions"><button class="secondary" onclick="markDone('${id}',${JSON.stringify(t).replace(/'/g,"&#39;")})">Mark completed</button></div></div>`).join('')}`;document.getElementById('tocLinks').innerHTML='<button class="active">Topics</button>';showPage('lessonPage')}
+
+const cssSelectorLesson = `
+<div class="eyebrow">SELENIUM · LOCATORS · PRACTICAL LESSON</div>
+<h1>CSS Selectors in Selenium</h1>
+<p class="muted">Learn what CSS selectors are, why automation engineers use them, and how to build reliable selectors step by step.</p>
+<div class="callout"><b>Interview-ready definition:</b> A CSS selector is a pattern used to locate HTML elements by tag, id, class, attributes, relationships and states. Selenium uses it through <code>By.cssSelector()</code>.</div>
+<h2 id="cssWhat">1. What is a CSS selector?</h2>
+<p>HTML elements have attributes such as <code>id</code>, <code>class</code>, <code>name</code>, <code>type</code> and <code>placeholder</code>. CSS selector syntax lets us target an element using those attributes or its relationship to other elements.</p>
+<pre>WebElement searchBox = driver.findElement(
+    By.cssSelector("input#search"));
+searchBox.sendKeys("Selenium");</pre>
+<h2 id="cssWhy">2. Why do we use CSS selectors?</h2>
+<ul><li>They are concise and readable for common locator patterns.</li><li>They support ids, classes, attributes, combinations and DOM relationships.</li><li>They work well when the page exposes stable ids or test attributes.</li><li>They do not support every XPath capability; CSS cannot select an element by visible text directly.</li></ul>
+<div class="callout warn"><b>Best practice:</b> Prefer stable, unique attributes such as <code>id</code> or <code>data-testid</code>. Avoid brittle selectors based on long class chains or changing positions.</div>
+<h2 id="cssSyntax">3. CSS selector syntax</h2>
+<div class="tablewrap"><table><thead><tr><th>Syntax</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>tag</code></td><td>Select by tag</td><td><code>input</code></td></tr>
+<tr><td><code>#id</code></td><td>Select by id</td><td><code>#username</code></td></tr>
+<tr><td><code>.class</code></td><td>Select by class</td><td><code>.login-button</code></td></tr>
+<tr><td><code>[attr='value']</code></td><td>Exact attribute match</td><td><code>input[name='email']</code></td></tr>
+<tr><td><code>[attr^='value']</code></td><td>Attribute starts with</td><td><code>input[id^='user']</code></td></tr>
+<tr><td><code>[attr$='value']</code></td><td>Attribute ends with</td><td><code>input[id$='name']</code></td></tr>
+<tr><td><code>[attr*='value']</code></td><td>Attribute contains</td><td><code>input[id*='mail']</code></td></tr>
+<tr><td><code>A B</code></td><td>Descendant at any depth</td><td><code>form input</code></td></tr>
+<tr><td><code>A &gt; B</code></td><td>Direct child</td><td><code>form &gt; input</code></td></tr>
+<tr><td><code>A + B</code></td><td>Immediately next sibling</td><td><code>label + input</code></td></tr>
+<tr><td><code>A ~ B</code></td><td>Following sibling</td><td><code>h2 ~ p</code></td></tr>
+<tr><td><code>:first-child</code></td><td>First child element</td><td><code>li:first-child</code></td></tr>
+<tr><td><code>:nth-child(n)</code></td><td>Child at position n (1-based)</td><td><code>tr:nth-child(2)</code></td></tr>
+</tbody></table></div>
+<h2 id="cssCombine">4. Combine selectors</h2>
+<p>Use no space to require the same element to match multiple conditions. Use a space when selecting a descendant.</p>
+<pre>input#email                    /* input tag with id=email */
+input.form-control             /* input tag with class=form-control */
+input[name='email']            /* input with exact name */
+button.primary[type='submit'] /* button matching both conditions */
+div.card input                 /* input anywhere inside div.card */
+div.card &gt; input               /* input directly inside div.card */</pre>
+<h2 id="cssSelenium">5. Use CSS selectors in Selenium</h2>
+<pre>// Find one element
+WebElement email = driver.findElement(
+    By.cssSelector("input[name='email']"));
+
+// Find multiple matching elements
+List&lt;WebElement&gt; buttons = driver.findElements(
+    By.cssSelector("button.primary"));
+
+System.out.println("Matching buttons: " + buttons.size());</pre>
+<p><b>findElement()</b> returns the first matching element and throws <code>NoSuchElementException</code> if none is found. <b>findElements()</b> returns a list and returns an empty list when there are no matches.</p>
+<h2 id="cssVsXpath">6. CSS vs XPath</h2>
+<div class="tablewrap"><table><thead><tr><th>CSS selector</th><th>XPath</th></tr></thead><tbody>
+<tr><td><code>#login</code></td><td><code>//*[@id='login']</code></td></tr>
+<tr><td><code>input[name='email']</code></td><td><code>//input[@name='email']</code></td></tr>
+<tr><td><code>div.panel input</code></td><td><code>//div[@class='panel']//input</code></td></tr>
+<tr><td>Cannot locate by visible text directly</td><td>Can use <code>text()</code> and text functions</td></tr>
+<tr><td>No standard parent traversal</td><td>Can navigate parent and ancestor axes</td></tr>
+</tbody></table></div>
+<div class="callout success"><b>Interview answer:</b> I choose CSS when a stable id, class or attribute makes the locator simple. I choose XPath when I need text matching, parent navigation or more complex DOM relationships. In both cases, I validate uniqueness and stability.</div>
+<h2 id="cssDebug">7. How to debug a CSS selector</h2>
+<ol><li>Inspect the element in browser developer tools.</li><li>Identify a stable attribute or relationship.</li><li>Try the selector in the Elements panel using Ctrl+F.</li><li>Confirm it matches exactly the intended element.</li><li>Use it with <code>By.cssSelector()</code> in Selenium.</li><li>Run the test and check that it remains stable after page changes.</li></ol>
+<h2 id="cssInterview">8. Common interview questions</h2>
+<ol><li><b>How do you select an element by id?</b><br>Use <code>#idValue</code>, for example <code>#username</code>.</li><li><b>How do you select by class?</b><br>Use <code>.className</code>, for example <code>.submit-button</code>.</li><li><b>How do you match part of an attribute?</b><br>Use <code>^=</code> for starts-with, <code>$=</code> for ends-with and <code>*=</code> for contains.</li><li><b>Can CSS select by visible text?</b><br>No. Use XPath or another supported strategy.</li><li><b>Which is better, CSS or XPath?</b><br>Neither is always better. Choose the clearest stable locator for the DOM requirement.</li><li><b>What is the difference between space and &gt;?</b><br>Space selects a descendant at any depth; &gt; selects a direct child only.</li></ol>
+<h2 id="cssPractice">9. Quick practice</h2>
+<div class="question"><b>HTML:</b><pre>&lt;form id="loginForm"&gt;
+  &lt;input class="field" name="email" type="text"&gt;
+  &lt;button class="primary" type="submit"&gt;Login&lt;/button&gt;
+&lt;/form&gt;</pre><p>Write selectors for the email input, submit button and any input inside the form.</p><details><summary style="cursor:pointer;color:#2459d3;font-weight:700">Show answers</summary><pre>#loginForm input[name='email']
+#loginForm button[type='submit']
+#loginForm input</pre></details></div>
+<div class="actions"><button class="primary" onclick="markDone('selenium','Locators: XPath & CSS')">✓ Mark CSS selector topic completed</button><button class="secondary" onclick="showPage('learn')">Back to learning paths</button></div>
+`;
+
+function openModule(id){
+ if(id==='testng'){openLesson(id);return}
+ if(id==='selenium'){openCssLesson();return}
+ let m=modules.find(x=>x.id===id);let d=getDone();
+ document.getElementById('lessonContent').innerHTML=`<div class="eyebrow">LEARNING PATH</div><h1>${m.icon} ${m.name}</h1><p class="muted">${m.desc}</p><div class="callout">This path is included in your study roadmap. The topic checklist below helps you track your progress. Detailed lesson content is being added progressively.</div><h2>Topics</h2>${m.topics.map(t=>`<div class="question"><b>${t}</b><p>${d[id+':'+t]?'✓ Completed':'Not completed yet'}</p><div class="actions"><button class="secondary" onclick="markDone('${id}',${JSON.stringify(t).replace(/'/g,"&#39;")})">Mark completed</button></div></div>`).join('')}`;
+ document.getElementById('tocLinks').innerHTML='<button class="active">Topics</button>';showPage('lessonPage')
+}
+function openCssLesson(){
+ document.getElementById('lessonContent').innerHTML=cssSelectorLesson;
+ const ids=['cssWhat','cssWhy','cssSyntax','cssCombine','cssSelenium','cssVsXpath','cssDebug','cssInterview','cssPractice'];
+ const labels=['What is CSS?','Why use it?','Syntax reference','Combine selectors','Selenium usage','CSS vs XPath','Debugging','Interview questions','Practice'];
+ document.getElementById('tocLinks').innerHTML=ids.map((x,i)=>`<button onclick="document.getElementById('${x}').scrollIntoView({behavior:'smooth'});document.querySelectorAll('#tocLinks button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${labels[i]}</button>`).join('');
+ showPage('lessonPage')
+}
 function openLesson(id){currentLesson=id;document.getElementById('lessonContent').innerHTML=testngLesson;let ids=['what','lifecycle','annotations','flow','code','real','interview','summary'],labels=['What is TestNG?','What is a lifecycle?','Important annotations','Execution flow','Java example','Selenium framework use','Interview questions','Quick revision'];document.getElementById('tocLinks').innerHTML=ids.map((x,i)=>`<button onclick="document.getElementById('${x}').scrollIntoView({behavior:'smooth'});document.querySelectorAll('#tocLinks button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${labels[i]}</button>`).join('');showPage('lessonPage')}
 function renderQA(){let q=(document.getElementById('qaSearch')?.value||'').toLowerCase();document.getElementById('qaList').innerHTML=qa.filter(x=>x.join(' ').toLowerCase().includes(q)).map((x,i)=>`<div class="question"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}
 function renderCoding(){document.getElementById('codingList').innerHTML=coding.map((x,i)=>`<div class="question"><h3>${i+1}. ${x[0]}</h3><p>${x[1]}</p><details style="margin-top:12px"><summary style="cursor:pointer;color:#2459d3;font-weight:700">Show one possible solution</summary><pre>${x[2].replace(/</g,'&lt;')}</pre></details></div>`).join('')}
