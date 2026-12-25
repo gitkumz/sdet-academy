@@ -24,3 +24,5 @@ Deploy to Netlify:
 4. Open your existing Netlify site and go to Deploys.
 5. Drag and drop the folder containing index.html to deploy the update.
 6. Refresh the live website and test Daily plan, Code workspace and Mock interview.
+
+GitHub and Netlify automatic deployment test.
